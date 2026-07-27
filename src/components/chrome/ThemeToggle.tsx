@@ -40,7 +40,7 @@ export function ThemeToggle() {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
         "relative flex h-10 w-10 items-center justify-center rounded-full",
-        "border border-white/10 bg-surface-muted/60 backdrop-blur-md",
+        "border border-ink/10 bg-surface-muted/80 text-ink shadow-sm backdrop-blur-md",
         "transition-transform duration-300 hover:scale-105 active:scale-95"
       )}
     >

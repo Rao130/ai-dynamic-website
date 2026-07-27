@@ -45,16 +45,31 @@ function applyTheme(industry: IndustryContent | null) {
   const root = document.documentElement;
   if (!industry) {
     root.removeAttribute("data-industry");
+    root.removeAttribute("data-mood");
+    [
+      "--brand-primary",
+      "--brand-secondary",
+      "--brand-accent",
+      "--industry-surface",
+      "--industry-surface-muted",
+      "--industry-ink",
+      "--industry-ink-muted",
+      "--radius",
+      "--font-heading",
+      "--font-body",
+    ].forEach((property) => root.style.removeProperty(property));
     return;
   }
   const t = industry.theme;
   root.style.setProperty("--brand-primary", t.primary);
   root.style.setProperty("--brand-secondary", t.secondary);
   root.style.setProperty("--brand-accent", t.accent);
-  root.style.setProperty("--surface", t.surface);
-  root.style.setProperty("--surface-muted", t.surfaceMuted);
-  root.style.setProperty("--ink", t.ink);
-  root.style.setProperty("--ink-muted", t.inkMuted);
+  // Do not set --surface / --ink directly here. Those are UI-mode tokens
+  // controlled by .dark; these retain the industry's light-mode palette.
+  root.style.setProperty("--industry-surface", t.surface);
+  root.style.setProperty("--industry-surface-muted", t.surfaceMuted);
+  root.style.setProperty("--industry-ink", t.ink);
+  root.style.setProperty("--industry-ink-muted", t.inkMuted);
   root.style.setProperty("--radius", t.radius);
   root.style.setProperty("--font-heading", `"${t.headingFont}", system-ui, sans-serif`);
   root.style.setProperty("--font-body", `"${t.bodyFont}", system-ui, sans-serif`);

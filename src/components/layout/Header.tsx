@@ -64,7 +64,7 @@ export function Header() {
           <span
             className={cn(
               "font-heading text-lg font-bold",
-              industry ? "text-ink" : "text-white"
+              "text-ink"
             )}
           >
             {industry ? industry.companyName : "Shapeshift Studio"}
@@ -103,7 +103,7 @@ export function Header() {
         </div>
 
         <button
-          className={cn("lg:hidden", industry ? "text-ink" : "text-white")}
+          className="text-ink lg:hidden"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label="Toggle menu"
         >

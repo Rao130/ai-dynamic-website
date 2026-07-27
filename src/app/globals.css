@@ -14,10 +14,15 @@
   --brand-primary: 99 102 241; /* indigo-500 */
   --brand-secondary: 17 17 27;
   --brand-accent: 236 72 153; /* fuchsia-500 */
-  --surface: 255 255 255;
-  --surface-muted: 244 244 248;
-  --ink: 17 17 24;
-  --ink-muted: 100 100 116;
+  /* Industry values are kept separate so dark mode can override UI colours. */
+  --industry-surface: 255 255 255;
+  --industry-surface-muted: 244 244 248;
+  --industry-ink: 17 17 24;
+  --industry-ink-muted: 100 100 116;
+  --surface: var(--industry-surface);
+  --surface-muted: var(--industry-surface-muted);
+  --ink: var(--industry-ink);
+  --ink-muted: var(--industry-ink-muted);
   --radius: 1rem;
   --font-heading: "Sora", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
@@ -28,6 +33,15 @@
   --surface-muted: 22 22 32;
   --ink: 245 245 250;
   --ink-muted: 156 156 176;
+}
+
+/* Every non-gradient surface changes smoothly when the colour mode changes. */
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 * {
