@@ -1,0 +1,94 @@
+{
+  "id": "saas",
+  "category": "Technology & Software",
+  "companyName": "Flowstack",
+  "tagline": "Ops, On Autopilot.",
+  "logoInitial": "FS",
+  "heroTitle": "Automate The Busywork. Focus On Growth.",
+  "heroHighlight": "Focus On Growth",
+  "heroSubtitle": "Flowstack connects your tools, automates your workflows, and gives your team back 10+ hours a week — no code required.",
+  "heroCtaPrimary": "Start Free Trial",
+  "heroCtaSecondary": "Watch Demo",
+  "heroImageQuery": "software dashboard analytics dark ui",
+  "aboutTitle": "Built By Operators, For Operators",
+  "aboutBody": "Flowstack was built by a team that spent a decade duct-taping spreadsheets and Slack bots together at fast-growing startups. We turned that pain into a single platform: connect your stack, design a workflow visually, and let Flowstack run it reliably in the background — with full audit logs and enterprise-grade security.",
+  "aboutImageQuery": "tech startup team working office laptops",
+  "theme": {
+    "primary": "99 102 241",
+    "secondary": "17 17 27",
+    "accent": "45 212 191",
+    "surface": "8 8 14",
+    "surfaceMuted": "20 20 32",
+    "ink": "245 245 250",
+    "inkMuted": "156 156 176",
+    "radius": "1rem",
+    "headingFont": "Sora",
+    "bodyFont": "Inter",
+    "mood": "cool"
+  },
+  "stats": [
+    { "id": "s1", "label": "Teams Onboard", "value": 6400, "suffix": "+", "icon": "Users" },
+    { "id": "s2", "label": "Workflows Automated", "value": 2.1, "suffix": "M+", "icon": "Workflow" },
+    { "id": "s3", "label": "Avg. Hours Saved / Week", "value": 11, "icon": "Clock" },
+    { "id": "s4", "label": "Uptime SLA", "value": 99.99, "suffix": "%", "icon": "ShieldCheck" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "Visual Workflow Builder", "description": "Drag-and-drop automation across 300+ integrations, no code required.", "icon": "Workflow" },
+    { "id": "sv2", "title": "Real-Time Analytics", "description": "Live dashboards tracking every automated process and its ROI.", "icon": "BarChart3" },
+    { "id": "sv3", "title": "Enterprise Security", "description": "SOC 2 Type II, SSO, and granular role-based access control.", "icon": "ShieldCheck" },
+    { "id": "sv4", "title": "AI Workflow Assistant", "description": "Describe a process in plain English and Flowstack builds it for you.", "icon": "Sparkles" },
+    { "id": "sv5", "title": "API & Webhooks", "description": "Full REST API and webhook support for custom integrations.", "icon": "Code2" },
+    { "id": "sv6", "title": "Dedicated Onboarding", "description": "A solutions engineer maps your first five workflows with you, free.", "icon": "UserCheck" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "Workflow builder", "query": "software dashboard automation dark ui" },
+    { "id": "g2", "caption": "Analytics dashboard", "query": "analytics dashboard charts dark" },
+    { "id": "g3", "caption": "Integration marketplace", "query": "app integration icons grid" },
+    { "id": "g4", "caption": "Team collaboration view", "query": "team collaboration software screen" },
+    { "id": "g5", "caption": "Mobile app", "query": "mobile app dashboard dark ui" },
+    { "id": "g6", "caption": "Security center", "query": "cybersecurity dashboard dark interface" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Kevin Park", "role": "COO, Nimbus Retail", "quote": "We cut our order-ops workload by 70% in the first month. Flowstack paid for itself in weeks.", "rating": 5, "avatarSeed": "kevin-park" },
+    { "id": "t2", "name": "Aisha Rahman", "role": "Head of RevOps, Latchkey", "quote": "The AI assistant built a workflow in two minutes that would've taken our old vendor two weeks.", "rating": 5, "avatarSeed": "aisha-rahman" },
+    { "id": "t3", "name": "Diego Fernandez", "role": "CTO, Brightline", "quote": "Enterprise security checked every box our compliance team needed. Rollout was painless.", "rating": 5, "avatarSeed": "diego-fernandez" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "Starter", "price": "$0", "period": "/mo", "description": "For individuals and small teams getting started.", "features": ["5 active workflows", "300+ integrations", "Community support"], "ctaLabel": "Start Free" },
+    { "id": "p2", "name": "Growth", "price": "$79", "period": "/mo", "description": "For growing teams automating core ops.", "features": ["Unlimited workflows", "AI workflow assistant", "Priority support", "Advanced analytics"], "highlighted": true, "ctaLabel": "Start Free Trial" },
+    { "id": "p3", "name": "Enterprise", "price": "Custom", "description": "For orgs with advanced security & scale needs.", "features": ["SSO & SCIM", "Dedicated solutions engineer", "Custom SLA", "Audit logs & compliance reporting"], "ctaLabel": "Talk to Sales" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "Do I need to know how to code?", "answer": "No — Flowstack's visual builder and AI assistant are designed so non-technical teams can build reliable automations without writing code." },
+    { "id": "f2", "question": "What integrations do you support?", "answer": "We support 300+ integrations including Slack, Salesforce, HubSpot, Google Workspace, Stripe, and a full REST API for anything custom." },
+    { "id": "f3", "question": "Is Flowstack secure enough for enterprise use?", "answer": "Yes, we're SOC 2 Type II certified and offer SSO, granular permissions, and full audit logging on our Enterprise plan." },
+    { "id": "f4", "question": "Can I cancel anytime?", "answer": "Yes, all paid plans are month-to-month with no lock-in — you can upgrade, downgrade, or cancel anytime from your dashboard." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Nora Feldman", "role": "Co-Founder & CEO", "bio": "Previously led RevOps at a Series D startup before founding Flowstack.", "avatarSeed": "nora-feldman" },
+    { "id": "tm2", "name": "Ethan Cole", "role": "Co-Founder & CTO", "bio": "Ex-infrastructure engineer, obsessed with reliability at scale.", "avatarSeed": "ethan-cole" },
+    { "id": "tm3", "name": "Maya Singh", "role": "Head of Customer Success", "bio": "Leads onboarding for every new enterprise team.", "avatarSeed": "maya-singh" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "5 Workflows Every RevOps Team Should Automate First", "excerpt": "The highest-leverage automations we see across hundreds of customer accounts.", "date": "2026-06-16", "readMinutes": 6, "category": "Product" },
+    { "id": "b2", "title": "How We Reached 99.99% Uptime", "excerpt": "A behind-the-scenes look at Flowstack's infrastructure and reliability practices.", "date": "2026-05-30", "readMinutes": 8, "category": "Engineering" },
+    { "id": "b3", "title": "SOC 2 Type II: What It Means For Your Data", "excerpt": "A plain-English breakdown of our compliance certification and what it covers.", "date": "2026-05-11", "readMinutes": 5, "category": "Security" }
+  ],
+  "contact": {
+    "address": "455 Market Street, Suite 900, San Francisco, CA 94105",
+    "phone": "+1 (415) 555-0155",
+    "email": "sales@flowstack.io",
+    "hours": "Support: 24/5 · Sales: Mon–Fri 8AM–6PM PT",
+    "mapQuery": "San Francisco, CA software company",
+    "whatsappNumber": "14155550155"
+  },
+  "ctaTitle": "See Flowstack In Your Stack",
+  "ctaSubtitle": "Start a free 14-day trial — no credit card required.",
+  "seo": {
+    "title": "Flowstack | Workflow Automation Software for Teams",
+    "description": "Flowstack automates your team's busywork with a no-code visual workflow builder, AI assistant, and 300+ integrations. Start free.",
+    "keywords": ["workflow automation software", "no-code automation", "business process automation", "SaaS platform", "RevOps tools"],
+    "ogImageQuery": "software dashboard analytics dark ui",
+    "schemaType": "SoftwareApplication"
+  }
+}

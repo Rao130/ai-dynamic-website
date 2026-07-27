@@ -1,0 +1,89 @@
+{
+  "id": "school",
+  "category": "Education",
+  "companyName": "BrightBridge School",
+  "tagline": "Where curiosity becomes confidence.",
+  "logoInitial": "BS",
+  "heroTitle": "A School That Helps Every Child Shine",
+  "heroHighlight": "Every Child",
+  "heroSubtitle": "Innovative learning, caring mentors, and a campus experience designed to inspire growth from preschool through grade 12.",
+  "heroCtaPrimary": "Schedule a Tour",
+  "heroCtaSecondary": "Explore Programs",
+  "heroImageQuery": "modern school classroom students learning",
+  "aboutTitle": "Learning With Heart, Structure, And Purpose",
+  "aboutBody": "BrightBridge School blends academic excellence with creative exploration to help students build confidence, character, and lasting curiosity. Our teachers focus on personalized support, real-world problem solving, and joyful discovery in every grade.",
+  "aboutImageQuery": "school campus learning environment",
+  "theme": {
+    "primary": "37 99 235",
+    "secondary": "15 23 42",
+    "accent": "249 115 22",
+    "surface": "248 250 252",
+    "surfaceMuted": "226 232 240",
+    "ink": "15 23 42",
+    "inkMuted": "71 85 105",
+    "radius": "0.9rem",
+    "headingFont": "Sora",
+    "bodyFont": "Inter",
+    "mood": "cool"
+  },
+  "stats": [
+    { "id": "s1", "label": "Students Enrolled", "value": 760, "icon": "Users" },
+    { "id": "s2", "label": "Teacher Ratio", "value": 1, "suffix": ":12", "icon": "BookOpen" },
+    { "id": "s3", "label": "Program Offerings", "value": 24, "icon": "GraduationCap" },
+    { "id": "s4", "label": "Years of Excellence", "value": 18, "icon": "Sparkles" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "STEM & Innovation Lab", "description": "Hands-on learning that turns curiosity into practical problem-solving skills.", "icon": "Microscope" },
+    { "id": "sv2", "title": "Arts & Performing Excellence", "description": "Music, drama, and visual arts programs that nurture creativity and confidence.", "icon": "Palette" },
+    { "id": "sv3", "title": "College Prep Support", "description": "Guidance for academic planning, leadership development, and future-ready success.", "icon": "Compass" },
+    { "id": "sv4", "title": "After-School Clubs", "description": "Robotics, coding, debate, sports, and community service opportunities for every interest.", "icon": "Rocket" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "Bright classrooms", "query": "modern school classroom" },
+    { "id": "g2", "caption": "STEM workshop", "query": "students robotics lab" },
+    { "id": "g3", "caption": "Performing arts", "query": "school theater performance" },
+    { "id": "g4", "caption": "Campus activities", "query": "students campus activities" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Mira Patel", "role": "Parent", "quote": "Our daughter feels seen, challenged, and excited to learn every single day.", "rating": 5, "avatarSeed": "mira-patel" },
+    { "id": "t2", "name": "Jason Kim", "role": "Student", "quote": "The teachers made learning engaging and helped me believe I could do more.", "rating": 5, "avatarSeed": "jason-kim" },
+    { "id": "t3", "name": "Ava Lewis", "role": "Alumni", "quote": "BrightBridge taught me how to lead, collaborate, and keep growing long after graduation.", "rating": 5, "avatarSeed": "ava-lewis" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "Foundation", "price": "$1,200", "period": "/yr", "description": "Core academics and daily enrichment for early learners.", "features": ["Core curriculum", "Weekly enrichment", "Parent communication portal"], "ctaLabel": "Enroll Now" },
+    { "id": "p2", "name": "Excellence", "price": "$1,850", "period": "/yr", "description": "For students seeking broader enrichment and leadership opportunities.", "features": ["Everything in Foundation", "STEM and arts access", "Leadership program"], "highlighted": true, "ctaLabel": "Join Excellence" },
+    { "id": "p3", "name": "Premier", "price": "$2,400", "period": "/yr", "description": "A full academic experience with personalized support and advanced learning.", "features": ["Everything in Excellence", "College prep guidance", "Priority workshops"], "ctaLabel": "Book a Visit" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "What age groups do you serve?", "answer": "We welcome students from preschool through grade 12, with differentiated support for each stage of development." },
+    { "id": "f2", "question": "How do you support students who need extra help?", "answer": "We offer targeted interventions, mentor support, and personalized learning plans so every child can thrive." },
+    { "id": "f3", "question": "Do you offer extracurriculars?", "answer": "Yes — our program includes clubs, sports, events, service projects, and leadership opportunities." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Dr. Elena Brooks", "role": "Head of School", "bio": "Dedicated to building a culture where every student feels challenged and supported.", "avatarSeed": "elena-brooks" },
+    { "id": "tm2", "name": "Marcus Hall", "role": "Academic Director", "bio": "Focused on rigorous instruction, strong outcomes, and student growth.", "avatarSeed": "marcus-hall" },
+    { "id": "tm3", "name": "Sofia Chen", "role": "Student Life Lead", "bio": "Creates enriching programs that connect learning, community, and leadership.", "avatarSeed": "sofia-chen" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "Why Hands-On Learning Matters More Than Ever", "excerpt": "Students retain more when they connect ideas to real experiences and projects.", "date": "2026-06-18", "readMinutes": 4, "category": "Learning" },
+    { "id": "b2", "title": "How We Help Students Build Confidence", "excerpt": "Small, consistent wins create confident learners and resilient leaders.", "date": "2026-05-27", "readMinutes": 5, "category": "Student Growth" },
+    { "id": "b3", "title": "Preparing For College Without Losing Joy", "excerpt": "A balanced approach helps students stay grounded while aiming high.", "date": "2026-05-06", "readMinutes": 4, "category": "College Prep" }
+  ],
+  "contact": {
+    "address": "280 Scholar Way, Austin, TX 78702",
+    "phone": "+1 (512) 555-0178",
+    "email": "admissions@brightbridgeschool.com",
+    "hours": "Mon–Fri 7:30AM–5:30PM",
+    "mapQuery": "Austin TX school",
+    "whatsappNumber": "15125550178"
+  },
+  "ctaTitle": "Visit Our Campus And See The Difference",
+  "ctaSubtitle": "Book your tour and discover how BrightBridge helps students grow with confidence.",
+  "seo": {
+    "title": "BrightBridge School | Inspiring Learning for Every Child",
+    "description": "Discover a modern school experience with strong academics, creative programs, and personalized support.",
+    "keywords": ["school", "education", "private school", "learning", "college prep"],
+    "ogImageQuery": "modern school campus learning",
+    "schemaType": "LocalBusiness"
+  }
+}

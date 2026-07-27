@@ -1,0 +1,94 @@
+{
+  "id": "hotel",
+  "category": "Hospitality & Travel",
+  "companyName": "The Wren Hotel",
+  "tagline": "Quiet Luxury, By The Coast.",
+  "logoInitial": "TW",
+  "heroTitle": "A Slower Kind Of Escape",
+  "heroHighlight": "Slower Kind",
+  "heroSubtitle": "Boutique coastal rooms, an oceanfront spa, and a kitchen that celebrates the region — 40 minutes from the city, a world away.",
+  "heroCtaPrimary": "Check Availability",
+  "heroCtaSecondary": "Explore Rooms",
+  "heroImageQuery": "boutique hotel ocean view infinity pool",
+  "aboutTitle": "Designed To Slow You Down",
+  "aboutBody": "The Wren Hotel sits on eleven acres of coastal bluff, built around the idea that true luxury is space, silence, and genuine care. Every one of our 42 rooms was designed by hand, our spa draws on local botanicals, and our restaurant sources almost everything within a 50-mile radius.",
+  "aboutImageQuery": "boutique hotel room coastal design",
+  "theme": {
+    "primary": "13 82 71",
+    "secondary": "8 41 36",
+    "accent": "212 175 118",
+    "surface": "250 248 244",
+    "surfaceMuted": "234 229 218",
+    "ink": "24 28 26",
+    "inkMuted": "97 106 100",
+    "radius": "0.75rem",
+    "headingFont": "DM Serif Display",
+    "bodyFont": "Manrope",
+    "mood": "nature"
+  },
+  "stats": [
+    { "id": "s1", "label": "Boutique Rooms", "value": 42, "icon": "BedDouble" },
+    { "id": "s2", "label": "Acres of Coastline", "value": 11, "icon": "Trees" },
+    { "id": "s3", "label": "Guest Rating", "value": 4.9, "icon": "Star" },
+    { "id": "s4", "label": "Years Welcoming Guests", "value": 7, "icon": "Anchor" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "Ocean View Rooms & Suites", "description": "42 individually designed rooms, most with private balconies over the bluff.", "icon": "BedDouble", "price": "From $420/night" },
+    { "id": "sv2", "title": "Coastal Spa", "description": "Full spa menu built around local botanicals and thermal therapy.", "icon": "Flower2" },
+    { "id": "sv3", "title": "Farm-to-Table Dining", "description": "Our restaurant, Salt & Bloom, sources nearly everything within 50 miles.", "icon": "UtensilsCrossed" },
+    { "id": "sv4", "title": "Private Events & Weddings", "description": "Oceanfront lawn and ballroom for weddings up to 150 guests.", "icon": "Heart" },
+    { "id": "sv5", "title": "Infinity Pool & Cabanas", "description": "Heated infinity pool overlooking the water, open year-round.", "icon": "Waves" },
+    { "id": "sv6", "title": "Curated Excursions", "description": "Private sailing, vineyard tours, and coastal hikes arranged by our concierge.", "icon": "Compass" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "Oceanfront suite", "query": "luxury hotel suite ocean view" },
+    { "id": "g2", "caption": "Infinity pool", "query": "hotel infinity pool coastline" },
+    { "id": "g3", "caption": "Salt & Bloom restaurant", "query": "hotel restaurant elegant coastal" },
+    { "id": "g4", "caption": "Spa treatment room", "query": "hotel spa treatment room calm" },
+    { "id": "g5", "caption": "Wedding lawn", "query": "oceanfront wedding venue lawn" },
+    { "id": "g6", "caption": "Sunset terrace", "query": "hotel terrace sunset ocean" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Charlotte & Ben Reyes", "role": "Anniversary Guests", "quote": "We've stayed at hotels twice the price with half the soul. The Wren gets every detail right.", "rating": 5, "avatarSeed": "charlotte-ben" },
+    { "id": "t2", "name": "Michael Osei", "role": "Business Retreat Organizer", "quote": "Ran our leadership offsite here and the team didn't want to leave. Impeccable service throughout.", "rating": 5, "avatarSeed": "michael-osei" },
+    { "id": "t3", "name": "The Whitfield Family", "role": "Wedding Guests", "quote": "Best wedding venue we've ever attended — the lawn ceremony at sunset was unforgettable.", "rating": 5, "avatarSeed": "whitfield-family" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "Garden Room", "price": "$420", "period": "/night", "description": "Cozy room with garden views.", "features": ["King or twin bed", "Rain shower", "Daily breakfast included"], "ctaLabel": "Check Availability" },
+    { "id": "p2", "name": "Ocean Suite", "price": "$680", "period": "/night", "description": "Our most popular suite category.", "features": ["Private balcony", "Soaking tub", "Daily breakfast + spa credit", "Late checkout"], "highlighted": true, "ctaLabel": "Check Availability" },
+    { "id": "p3", "name": "The Bluff Villa", "price": "$1,450", "period": "/night", "description": "Standalone villa with private plunge pool.", "features": ["2 bedrooms, private pool", "Dedicated butler service", "In-villa dining available"], "ctaLabel": "Check Availability" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "What is your cancellation policy?", "answer": "Reservations can be cancelled free of charge up to 5 days before arrival; within 5 days, one night's rate applies." },
+    { "id": "f2", "question": "Is the hotel adults-only?", "answer": "No, The Wren welcomes guests of all ages, though our spa and certain lounge areas are reserved for guests 16 and older." },
+    { "id": "f3", "question": "Do you offer airport transfers?", "answer": "Yes, we offer private transfers from the regional airport for an additional fee — arrange this at least 48 hours ahead." },
+    { "id": "f4", "question": "Can you host weddings and private events?", "answer": "Yes, our oceanfront lawn and ballroom host weddings and events up to 150 guests — contact our events team for availability." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Elise Marchand", "role": "General Manager", "bio": "15 years in luxury hospitality across Europe and the US coast.", "avatarSeed": "elise-marchand" },
+    { "id": "tm2", "name": "Chef Owen Bright", "role": "Executive Chef, Salt & Bloom", "bio": "Champions hyper-local, seasonal coastal cuisine.", "avatarSeed": "owen-bright" },
+    { "id": "tm3", "name": "Ana Rosales", "role": "Spa & Wellness Director", "bio": "Curates our botanical spa menu using regional ingredients.", "avatarSeed": "ana-rosales" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "A Weekend Itinerary Around The Wren", "excerpt": "How to spend 48 hours between the spa, the coast, and our chef's table.", "date": "2026-06-14", "readMinutes": 5, "category": "Guest Guide" },
+    { "id": "b2", "title": "Why We Source Almost Everything Within 50 Miles", "excerpt": "A look at the local farms and fishers behind our restaurant menu.", "date": "2026-05-28", "readMinutes": 6, "category": "Sustainability" },
+    { "id": "b3", "title": "Planning An Oceanfront Wedding: Our Top Tips", "excerpt": "What to consider when booking a coastal ceremony, from our events team.", "date": "2026-05-09", "readMinutes": 5, "category": "Weddings" }
+  ],
+  "contact": {
+    "address": "9 Bluff Point Road, Bar Harbor, ME 04609",
+    "phone": "+1 (207) 555-0166",
+    "email": "reservations@thewrenhotel.com",
+    "hours": "Front Desk: 24/7 · Reservations: 8AM–9PM",
+    "mapQuery": "Bar Harbor, ME boutique hotel",
+    "whatsappNumber": "12075550166"
+  },
+  "ctaTitle": "Your Room By The Water Is Waiting",
+  "ctaSubtitle": "Check live availability and book direct for our best rate guarantee.",
+  "seo": {
+    "title": "The Wren Hotel | Boutique Coastal Hotel & Spa",
+    "description": "Book a stay at The Wren Hotel — boutique oceanfront rooms, a coastal spa, and farm-to-table dining in Bar Harbor, Maine.",
+    "keywords": ["boutique hotel", "coastal hotel Maine", "hotel with spa", "oceanfront wedding venue", "luxury hotel booking"],
+    "ogImageQuery": "boutique hotel ocean view infinity pool",
+    "schemaType": "Hotel"
+  }
+}

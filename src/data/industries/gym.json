@@ -1,0 +1,94 @@
+{
+  "id": "gym",
+  "category": "Fitness & Wellness",
+  "companyName": "IronForge Fitness",
+  "tagline": "Train Different.",
+  "logoInitial": "IF",
+  "heroTitle": "Build The Body You've Always Wanted",
+  "heroHighlight": "Always Wanted",
+  "heroSubtitle": "Elite coaching, state-of-the-art equipment, and a community that pushes you further. Your transformation starts today.",
+  "heroCtaPrimary": "Start Free Trial",
+  "heroCtaSecondary": "View Programs",
+  "heroImageQuery": "gym weightlifting dark dramatic",
+  "aboutTitle": "More Than A Gym. A Movement.",
+  "aboutBody": "Founded in 2014, IronForge Fitness has grown from a single garage gym into the region's premier strength and conditioning facility. We combine sports-science-backed programming with a no-excuses culture to help members of every level — from first-timers to competitive athletes — hit goals they didn't think were possible.",
+  "aboutImageQuery": "personal trainer coaching athlete gym",
+  "theme": {
+    "primary": "239 68 68",
+    "secondary": "17 24 39",
+    "accent": "250 204 21",
+    "surface": "10 10 12",
+    "surfaceMuted": "24 24 27",
+    "ink": "250 250 250",
+    "inkMuted": "161 161 170",
+    "radius": "0.75rem",
+    "headingFont": "Space Grotesk",
+    "bodyFont": "Inter",
+    "mood": "energetic"
+  },
+  "stats": [
+    { "id": "s1", "label": "Active Members", "value": 3200, "suffix": "+", "icon": "Users" },
+    { "id": "s2", "label": "Certified Coaches", "value": 24, "icon": "Dumbbell" },
+    { "id": "s3", "label": "Classes / Week", "value": 90, "suffix": "+", "icon": "CalendarClock" },
+    { "id": "s4", "label": "Years Running", "value": 11, "icon": "Trophy" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "Strength & Conditioning", "description": "Progressive programming built around compound lifts, tracked and adjusted every block.", "icon": "Dumbbell" },
+    { "id": "sv2", "title": "1-on-1 Personal Training", "description": "Dedicated coach, custom program, and full accountability from day one.", "icon": "UserCheck", "price": "From $65/session" },
+    { "id": "sv3", "title": "HIIT & Conditioning", "description": "High-intensity group classes engineered to torch fat and build engine capacity.", "icon": "Flame" },
+    { "id": "sv4", "title": "Nutrition Coaching", "description": "Macro-based nutrition plans built around your training load and lifestyle.", "icon": "Apple" },
+    { "id": "sv5", "title": "Recovery & Mobility", "description": "Guided mobility sessions, sauna, and percussion therapy to keep you training pain-free.", "icon": "HeartPulse" },
+    { "id": "sv6", "title": "Athlete Performance Lab", "description": "Force-plate testing and sprint mechanics for competitive athletes.", "icon": "Gauge" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "Main strength floor", "query": "gym interior weight racks" },
+    { "id": "g2", "caption": "Group HIIT class", "query": "group fitness class training" },
+    { "id": "g3", "caption": "Recovery lounge", "query": "gym recovery sauna lounge" },
+    { "id": "g4", "caption": "Free weights zone", "query": "dumbbells rack gym" },
+    { "id": "g5", "caption": "Competition prep", "query": "athlete deadlift competition" },
+    { "id": "g6", "caption": "Cardio deck", "query": "gym cardio machines rowing" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Marcus Webb", "role": "Member since 2021", "quote": "Down 34 lbs and stronger than I've ever been. The coaching here is genuinely elite.", "rating": 5, "avatarSeed": "marcus-webb" },
+    { "id": "t2", "name": "Priya Nair", "role": "Competitive Powerlifter", "quote": "The athlete lab gave me data no other gym in the city could offer. Hit a 40kg PR this year.", "rating": 5, "avatarSeed": "priya-nair" },
+    { "id": "t3", "name": "Daniel Ortiz", "role": "Member since 2019", "quote": "It's the community that keeps me coming back at 5:30am. Nobody lets you skip.", "rating": 5, "avatarSeed": "daniel-ortiz" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "Starter", "price": "$39", "period": "/mo", "description": "Full gym access, open hours.", "features": ["Unlimited gym access", "Locker room & showers", "Free fitness assessment"], "ctaLabel": "Join Starter" },
+    { "id": "p2", "name": "Performance", "price": "$89", "period": "/mo", "description": "For members serious about progress.", "features": ["Everything in Starter", "8 group classes / month", "Monthly check-in with a coach", "Nutrition guide"], "highlighted": true, "ctaLabel": "Join Performance" },
+    { "id": "p3", "name": "Elite Coaching", "price": "$219", "period": "/mo", "description": "Fully coached, fully personalized.", "features": ["Everything in Performance", "Unlimited classes", "Weekly 1-on-1 sessions", "Custom nutrition plan", "Priority booking"], "ctaLabel": "Go Elite" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "Do I need experience to join?", "answer": "Not at all. Every new member gets a free onboarding session where a coach walks you through equipment, form, and a starter program tailored to your level." },
+    { "id": "f2", "question": "Can I freeze or cancel my membership?", "answer": "Yes. Memberships can be paused for up to 60 days per year, and cancellations require just 15 days' notice — no lock-in contracts." },
+    { "id": "f3", "question": "What are your opening hours?", "answer": "We're open 5:00 AM to 11:00 PM Monday through Saturday, and 7:00 AM to 8:00 PM on Sundays." },
+    { "id": "f4", "question": "Do you offer trial passes?", "answer": "Yes — every new visitor gets one free 3-day trial pass, no card required." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Coach Alex Reyes", "role": "Head of Strength & Conditioning", "bio": "Former collegiate powerlifter with 12 years coaching experience.", "avatarSeed": "alex-reyes" },
+    { "id": "tm2", "name": "Coach Sam Whitfield", "role": "HIIT & Conditioning Lead", "bio": "Certified CSCS specializing in metabolic conditioning.", "avatarSeed": "sam-whitfield" },
+    { "id": "tm3", "name": "Dr. Lena Kim", "role": "Sports Nutritionist", "bio": "Registered dietitian working with amateur and pro athletes alike.", "avatarSeed": "lena-kim" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "5 Signs You're Overtraining (And How To Fix It)", "excerpt": "Recovery is where the gains actually happen. Here's how to spot the warning signs early.", "date": "2026-06-02", "readMinutes": 6, "category": "Recovery" },
+    { "id": "b2", "title": "Progressive Overload Explained Simply", "excerpt": "The single most important principle in strength training, broken down for beginners.", "date": "2026-05-18", "readMinutes": 5, "category": "Training" },
+    { "id": "b3", "title": "Macros 101: What To Eat To Build Muscle", "excerpt": "A practical, no-nonsense guide to eating for performance.", "date": "2026-04-30", "readMinutes": 7, "category": "Nutrition" }
+  ],
+  "contact": {
+    "address": "142 Ironclad Ave, Austin, TX 78701",
+    "phone": "+1 (512) 555-0142",
+    "email": "hello@ironforgefitness.com",
+    "hours": "Mon–Sat 5AM–11PM · Sun 7AM–8PM",
+    "mapQuery": "Austin, TX gym",
+    "whatsappNumber": "15125550142"
+  },
+  "ctaTitle": "Your First Session Is On Us",
+  "ctaSubtitle": "Claim your free 3-day trial pass and see why members never leave.",
+  "seo": {
+    "title": "IronForge Fitness | Premier Strength & Conditioning Gym",
+    "description": "Elite personal training, HIIT classes, and strength coaching in Austin. Claim your free 3-day trial at IronForge Fitness today.",
+    "keywords": ["gym", "personal training", "strength training", "HIIT classes Austin", "fitness coaching"],
+    "ogImageQuery": "gym weightlifting dark dramatic",
+    "schemaType": "LocalBusiness"
+  }
+}

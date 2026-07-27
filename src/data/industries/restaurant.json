@@ -1,0 +1,94 @@
+{
+  "id": "restaurant",
+  "category": "Food & Beverage",
+  "companyName": "Casa Ember",
+  "tagline": "Fire. Flavor. Family.",
+  "logoInitial": "CE",
+  "heroTitle": "Wood-Fired Cooking, Served With Soul",
+  "heroHighlight": "Served With Soul",
+  "heroSubtitle": "Seasonal Mediterranean plates cooked over an open flame, paired with a cellar of small-batch wines. Reserve your table tonight.",
+  "heroCtaPrimary": "Reserve a Table",
+  "heroCtaSecondary": "View Menu",
+  "heroImageQuery": "fine dining restaurant candlelight table",
+  "aboutTitle": "A Table Worth Gathering Around",
+  "aboutBody": "Casa Ember began as a single wood-fired oven and a family recipe book. Today it's a neighborhood institution, sourcing produce from local farms and turning it into honest, generous Mediterranean cooking — the kind meant to be shared over a long, unhurried dinner.",
+  "aboutImageQuery": "chef cooking wood fired oven restaurant kitchen",
+  "theme": {
+    "primary": "194 65 12",
+    "secondary": "41 24 16",
+    "accent": "217 119 6",
+    "surface": "253 246 238",
+    "surfaceMuted": "245 232 213",
+    "ink": "36 24 16",
+    "inkMuted": "107 88 71",
+    "radius": "1rem",
+    "headingFont": "Playfair Display",
+    "bodyFont": "Manrope",
+    "mood": "warm"
+  },
+  "stats": [
+    { "id": "s1", "label": "Dishes on the Menu", "value": 48, "icon": "UtensilsCrossed" },
+    { "id": "s2", "label": "Wines by the Glass", "value": 32, "icon": "Wine" },
+    { "id": "s3", "label": "Happy Guests / Year", "value": 45000, "suffix": "+", "icon": "Users" },
+    { "id": "s4", "label": "Years of Craft", "value": 9, "icon": "Flame" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "Dinner Service", "description": "Wood-fired mains, handmade pastas, and seasonal small plates nightly.", "icon": "UtensilsCrossed" },
+    { "id": "sv2", "title": "Private Dining", "description": "Our cellar room seats up to 16 for intimate celebrations and tastings.", "icon": "Users", "price": "From $95/guest" },
+    { "id": "sv3", "title": "Chef's Tasting Menu", "description": "A seven-course journey through the season, paired with wine.", "icon": "ChefHat", "price": "$135/guest" },
+    { "id": "sv4", "title": "Catering", "description": "Full-service catering for events of 20 to 200 guests.", "icon": "Truck" },
+    { "id": "sv5", "title": "Weekend Brunch", "description": "Wood-fired brunch plates and bottomless mimosas, Saturday & Sunday.", "icon": "Coffee" },
+    { "id": "sv6", "title": "Wine Cellar Tastings", "description": "Guided tastings through our 300-label private cellar.", "icon": "Wine" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "The dining room", "query": "warm restaurant dining room interior" },
+    { "id": "g2", "caption": "Wood-fired oven", "query": "wood fired pizza oven flames" },
+    { "id": "g3", "caption": "Signature plate", "query": "gourmet plated dish fine dining" },
+    { "id": "g4", "caption": "The wine cellar", "query": "wine cellar bottles restaurant" },
+    { "id": "g5", "caption": "Handmade pasta", "query": "handmade pasta chef kitchen" },
+    { "id": "g6", "caption": "Terrace seating", "query": "restaurant outdoor terrace evening" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Olivia Bennett", "role": "Local Guide", "quote": "Best tasting menu in the city, hands down. The lamb course still lives in my head rent-free.", "rating": 5, "avatarSeed": "olivia-bennett" },
+    { "id": "t2", "name": "James Carter", "role": "Regular Guest", "quote": "We celebrate every anniversary here. The private dining room makes it feel like our own home.", "rating": 5, "avatarSeed": "james-carter" },
+    { "id": "t3", "name": "Sofia Ramirez", "role": "Food Critic, The Weekly Table", "quote": "Casa Ember treats simple ingredients like they're precious. That's rare, and it shows.", "rating": 5, "avatarSeed": "sofia-ramirez" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "À La Carte", "price": "$18–42", "description": "Small plates to wood-fired mains.", "features": ["Full seasonal menu", "Wine pairing available", "Walk-ins welcome"], "ctaLabel": "View Menu" },
+    { "id": "p2", "name": "Chef's Tasting", "price": "$135", "period": "/guest", "description": "Seven courses, chef's choice.", "features": ["7-course tasting menu", "Optional wine pairing +$65", "Dietary accommodations available"], "highlighted": true, "ctaLabel": "Reserve Tasting" },
+    { "id": "p3", "name": "Private Event", "price": "From $95", "period": "/guest", "description": "Full buyout or cellar room.", "features": ["Custom set menu", "Dedicated event captain", "Up to 60 guests (full buyout)"], "ctaLabel": "Plan an Event" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "Do you take walk-ins?", "answer": "We hold a portion of tables for walk-ins nightly, but reservations are strongly recommended, especially Thursday through Saturday." },
+    { "id": "f2", "question": "Can you accommodate dietary restrictions?", "answer": "Yes — our kitchen happily accommodates vegetarian, vegan, gluten-free, and most allergies with advance notice." },
+    { "id": "f3", "question": "Is there a dress code?", "answer": "Smart casual is welcome throughout the dining room; we simply ask no beachwear or activewear in the evenings." },
+    { "id": "f4", "question": "Do you offer private events?", "answer": "Yes, our cellar room and full restaurant are both available for private buyouts — reach out to our events team for availability." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Chef Marco Alvarez", "role": "Executive Chef & Founder", "bio": "Trained in Barcelona and Rome before bringing Casa Ember to life.", "avatarSeed": "marco-alvarez" },
+    { "id": "tm2", "name": "Chef Nina Fontaine", "role": "Head Pastry Chef", "bio": "Formerly of Le Meurice Paris, now crafting our dessert program.", "avatarSeed": "nina-fontaine" },
+    { "id": "tm3", "name": "Elena Vasquez", "role": "General Manager & Sommelier", "bio": "Certified sommelier curating our 300-label cellar.", "avatarSeed": "elena-vasquez" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "What's In Season This Month", "excerpt": "A look at the produce shaping our current menu, straight from local farms.", "date": "2026-06-10", "readMinutes": 4, "category": "Seasonal" },
+    { "id": "b2", "title": "How To Pair Wine With Wood-Fired Food", "excerpt": "Our sommelier's simple rules for matching smoke and char with the right glass.", "date": "2026-05-22", "readMinutes": 5, "category": "Wine" },
+    { "id": "b3", "title": "Behind The Oven: A Day In Our Kitchen", "excerpt": "From market run to final plating — what really happens before service.", "date": "2026-05-01", "readMinutes": 6, "category": "Behind The Scenes" }
+  ],
+  "contact": {
+    "address": "88 Ember Lane, Portland, OR 97201",
+    "phone": "+1 (503) 555-0188",
+    "email": "reservations@casaember.com",
+    "hours": "Tue–Sun 5PM–11PM · Closed Mondays",
+    "mapQuery": "Portland, OR restaurant",
+    "whatsappNumber": "15035550188"
+  },
+  "ctaTitle": "Tonight's Table Is Waiting",
+  "ctaSubtitle": "Reserve now — our Friday and Saturday seatings fill up fast.",
+  "seo": {
+    "title": "Casa Ember | Wood-Fired Mediterranean Restaurant",
+    "description": "Seasonal wood-fired Mediterranean cuisine in Portland. Reserve a table, explore our chef's tasting menu, or book a private event at Casa Ember.",
+    "keywords": ["restaurant reservations", "fine dining Portland", "Mediterranean restaurant", "tasting menu", "private dining"],
+    "ogImageQuery": "fine dining restaurant candlelight table",
+    "schemaType": "Restaurant"
+  }
+}

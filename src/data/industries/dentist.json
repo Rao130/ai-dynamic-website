@@ -1,0 +1,94 @@
+{
+  "id": "dentist",
+  "category": "Healthcare",
+  "companyName": "BrightSmile Dental",
+  "tagline": "Gentle Care, Confident Smiles.",
+  "logoInitial": "BS",
+  "heroTitle": "Dentistry That Actually Feels Comfortable",
+  "heroHighlight": "Feels Comfortable",
+  "heroSubtitle": "Modern, judgment-free dental care for the whole family — from routine cleanings to full smile makeovers.",
+  "heroCtaPrimary": "Book Appointment",
+  "heroCtaSecondary": "Our Services",
+  "heroImageQuery": "modern dental clinic bright interior",
+  "aboutTitle": "Care Built Around You",
+  "aboutBody": "BrightSmile Dental was founded on a simple idea: going to the dentist shouldn't be stressful. Our team blends the latest digital dentistry with a calm, patient-first approach, so every visit — from a six-month check-up to a same-day crown — feels easy and transparent from start to finish.",
+  "aboutImageQuery": "dentist consulting patient friendly clinic",
+  "theme": {
+    "primary": "20 143 176",
+    "secondary": "8 47 73",
+    "accent": "94 234 212",
+    "surface": "247 253 255",
+    "surfaceMuted": "224 246 250",
+    "ink": "9 33 45",
+    "inkMuted": "84 116 128",
+    "radius": "1.25rem",
+    "headingFont": "Poppins",
+    "bodyFont": "Inter",
+    "mood": "clinical"
+  },
+  "stats": [
+    { "id": "s1", "label": "Happy Patients", "value": 18000, "suffix": "+", "icon": "Smile" },
+    { "id": "s2", "label": "Years of Practice", "value": 15, "icon": "Award" },
+    { "id": "s3", "label": "5-Star Reviews", "value": 940, "suffix": "+", "icon": "Star" },
+    { "id": "s4", "label": "Specialists on Staff", "value": 6, "icon": "Stethoscope" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "General Check-ups & Cleanings", "description": "Comprehensive exams, digital X-rays, and gentle professional cleanings.", "icon": "Stethoscope" },
+    { "id": "sv2", "title": "Cosmetic Dentistry", "description": "Veneers, whitening, and smile makeovers using digital smile design.", "icon": "Sparkles", "price": "From $350" },
+    { "id": "sv3", "title": "Invisalign & Orthodontics", "description": "Discreet, comfortable teeth straightening for teens and adults.", "icon": "Smile", "price": "From $3,200" },
+    { "id": "sv4", "title": "Dental Implants", "description": "Permanent, natural-looking tooth replacement with same-day options.", "icon": "Plus" },
+    { "id": "sv5", "title": "Emergency Dentistry", "description": "Same-day appointments for pain relief, chips, and infections.", "icon": "Siren" },
+    { "id": "sv6", "title": "Pediatric Dentistry", "description": "Kid-friendly care designed to make young patients feel at ease.", "icon": "Baby" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "Reception area", "query": "modern dental clinic reception" },
+    { "id": "g2", "caption": "Treatment room", "query": "dental treatment room equipment" },
+    { "id": "g3", "caption": "Digital imaging suite", "query": "dental x-ray digital imaging" },
+    { "id": "g4", "caption": "Kids' corner", "query": "friendly pediatric dental office" },
+    { "id": "g5", "caption": "Consultation room", "query": "dentist consultation smiling patient" },
+    { "id": "g6", "caption": "Sterilization center", "query": "dental sterilization clean clinic" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Rachel Kim", "role": "Patient since 2018", "quote": "First dentist that's ever made me feel calm in the chair. My whole family comes here now.", "rating": 5, "avatarSeed": "rachel-kim" },
+    { "id": "t2", "name": "Tom Ferreira", "role": "Invisalign Patient", "quote": "14 months of Invisalign and the results genuinely changed my confidence. Painless process.", "rating": 5, "avatarSeed": "tom-ferreira" },
+    { "id": "t3", "name": "Amara Johnson", "role": "Parent of 2", "quote": "My kids actually ask to go to the dentist. That should tell you everything.", "rating": 5, "avatarSeed": "amara-johnson" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "Check-up & Clean", "price": "$120", "description": "Routine exam and cleaning.", "features": ["Full oral exam", "Digital X-rays", "Professional cleaning", "Personalized care plan"], "ctaLabel": "Book Check-up" },
+    { "id": "p2", "name": "Smile Makeover", "price": "From $1,800", "description": "Cosmetic transformation package.", "features": ["Digital smile design", "Whitening included", "Veneer or bonding options", "Payment plans available"], "highlighted": true, "ctaLabel": "Start Makeover" },
+    { "id": "p3", "name": "Invisalign Program", "price": "From $3,200", "description": "Complete clear-aligner treatment.", "features": ["Full treatment plan", "All aligner sets included", "Progress check-ins", "Retainer included"], "ctaLabel": "Get Started" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "Do you accept dental insurance?", "answer": "Yes, we work with most major insurance providers and offer direct billing so you don't have to deal with paperwork." },
+    { "id": "f2", "question": "Is my first visit stressful or intimidating?", "answer": "Not at all — first visits start with a relaxed consultation, no drilling, so we can understand your needs before any treatment." },
+    { "id": "f3", "question": "Do you offer emergency appointments?", "answer": "Yes, we hold same-day slots every day for dental emergencies like pain, swelling, or a broken tooth." },
+    { "id": "f4", "question": "Can I get financing for treatment?", "answer": "We offer flexible monthly payment plans for treatments over $500, with no interest for the first 12 months." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Dr. Sarah Whitman", "role": "Founder & Lead Dentist", "bio": "DDS with 15 years of experience in cosmetic and restorative dentistry.", "avatarSeed": "sarah-whitman" },
+    { "id": "tm2", "name": "Dr. Ravi Patel", "role": "Orthodontic Specialist", "bio": "Focused exclusively on Invisalign and adolescent orthodontics.", "avatarSeed": "ravi-patel" },
+    { "id": "tm3", "name": "Dr. Emily Chen", "role": "Pediatric Dentist", "bio": "Specialist in making young patients' first dental experiences positive.", "avatarSeed": "emily-chen" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "Invisalign vs Braces: Which Is Right For You?", "excerpt": "A clear breakdown of cost, comfort, and treatment time for both options.", "date": "2026-06-05", "readMinutes": 5, "category": "Orthodontics" },
+    { "id": "b2", "title": "5 Habits That Quietly Damage Your Teeth", "excerpt": "Common daily habits that are wearing down your enamel without you noticing.", "date": "2026-05-14", "readMinutes": 4, "category": "Prevention" },
+    { "id": "b3", "title": "What To Expect From A Same-Day Crown", "excerpt": "How modern digital dentistry lets us make and fit a crown in one visit.", "date": "2026-04-27", "readMinutes": 4, "category": "Treatments" }
+  ],
+  "contact": {
+    "address": "220 Maple Grove Blvd, Denver, CO 80202",
+    "phone": "+1 (720) 555-0110",
+    "email": "hello@brightsmiledental.com",
+    "hours": "Mon–Fri 8AM–6PM · Sat 9AM–2PM",
+    "mapQuery": "Denver, CO dental clinic",
+    "whatsappNumber": "17205550110"
+  },
+  "ctaTitle": "Your Best Smile Is One Visit Away",
+  "ctaSubtitle": "New patients get a free consultation and digital smile assessment.",
+  "seo": {
+    "title": "BrightSmile Dental | Family & Cosmetic Dentistry in Denver",
+    "description": "Gentle, modern dental care in Denver. Book check-ups, Invisalign, implants, or a smile makeover at BrightSmile Dental today.",
+    "keywords": ["dentist near me", "Invisalign Denver", "cosmetic dentistry", "family dentist", "dental implants"],
+    "ogImageQuery": "modern dental clinic bright interior",
+    "schemaType": "Dentist"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "salon",
+  "category": "Beauty & Spa",
+  "companyName": "Lumière Salon & Spa",
+  "tagline": "Beauty, Unhurried.",
+  "logoInitial": "LS",
+  "heroTitle": "Step In Stressed. Step Out Glowing.",
+  "heroHighlight": "Step Out Glowing",
+  "heroSubtitle": "Full-service hair, skin, and spa treatments in a calm, luxurious space designed entirely around you.",
+  "heroCtaPrimary": "Book an Appointment",
+  "heroCtaSecondary": "Explore Treatments",
+  "heroImageQuery": "luxury spa interior soft light relaxing",
+  "aboutTitle": "Your Escape, Every Visit",
+  "aboutBody": "Lumière was founded to be the opposite of a rushed salon chair — a place where every treatment is unhurried, every stylist is a specialist, and every visit leaves you feeling genuinely restored. From precision cuts to signature facials, our team trains continuously with the industry's best.",
+  "aboutImageQuery": "hairstylist working salon client",
+  "theme": {
+    "primary": "190 24 93",
+    "secondary": "76 5 25",
+    "accent": "244 194 194",
+    "surface": "253 247 249",
+    "surfaceMuted": "250 232 238",
+    "ink": "50 20 30",
+    "inkMuted": "120 90 100",
+    "radius": "1.5rem",
+    "headingFont": "Cormorant Garamond",
+    "bodyFont": "Manrope",
+    "mood": "luxury"
+  },
+  "stats": [
+    { "id": "s1", "label": "Clients Served", "value": 26000, "suffix": "+", "icon": "Users" },
+    { "id": "s2", "label": "Master Stylists", "value": 14, "icon": "Scissors" },
+    { "id": "s3", "label": "Treatments Offered", "value": 35, "suffix": "+", "icon": "Sparkles" },
+    { "id": "s4", "label": "Average Rating", "value": 4.9, "icon": "Star" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "Precision Haircuts & Color", "description": "Custom cuts and color from stylists trained in the latest techniques.", "icon": "Scissors", "price": "From $85" },
+    { "id": "sv2", "title": "Signature Facials", "description": "Skin-specific facials using medical-grade, results-driven products.", "icon": "Sparkles", "price": "From $120" },
+    { "id": "sv3", "title": "Massage Therapy", "description": "Deep tissue, hot stone, and relaxation massage from licensed therapists.", "icon": "Hand", "price": "From $95" },
+    { "id": "sv4", "title": "Bridal & Event Styling", "description": "Full hair and makeup packages for your most important days.", "icon": "Heart" },
+    { "id": "sv5", "title": "Nail Studio", "description": "Manicures, pedicures, and long-lasting gel and dip treatments.", "icon": "Hand" },
+    { "id": "sv6", "title": "Body Treatments", "description": "Wraps, scrubs, and sauna sessions for total-body renewal.", "icon": "Flower2" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "Styling suite", "query": "salon interior chairs mirrors elegant" },
+    { "id": "g2", "caption": "Facial treatment room", "query": "spa facial treatment room" },
+    { "id": "g3", "caption": "Relaxation lounge", "query": "spa relaxation lounge candles" },
+    { "id": "g4", "caption": "Color bar", "query": "hair color bar salon" },
+    { "id": "g5", "caption": "Nail studio", "query": "nail salon manicure station" },
+    { "id": "g6", "caption": "Bridal styling", "query": "bridal hair makeup styling" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Bianca Torres", "role": "Client since 2020", "quote": "I've never trusted anyone with my color until Lumière. Consistently flawless, every single time.", "rating": 5, "avatarSeed": "bianca-torres" },
+    { "id": "t2", "name": "Hannah Wu", "role": "Bride, 2026", "quote": "My bridal team made me feel like the best version of myself. Zero stress on the big day.", "rating": 5, "avatarSeed": "hannah-wu" },
+    { "id": "t3", "name": "Claire Dubois", "role": "Monthly Facial Client", "quote": "The facial room alone is worth it — but the results on my skin are what keep me coming back.", "rating": 5, "avatarSeed": "claire-dubois" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "Signature Visit", "price": "$85+", "description": "Cut, blowout, or single treatment.", "features": ["Consultation included", "Premium product finish", "Complimentary refreshments"], "ctaLabel": "Book Now" },
+    { "id": "p2", "name": "Renewal Package", "price": "$260", "description": "Full hair + facial combo.", "features": ["Cut & color", "60-min signature facial", "Scalp massage", "Priority booking"], "highlighted": true, "ctaLabel": "Book Package" },
+    { "id": "p3", "name": "Bridal Package", "price": "From $650", "description": "Full bridal party styling.", "features": ["Trial session included", "Day-of hair & makeup", "Up to 4 bridal party members", "On-site styling available"], "ctaLabel": "Enquire" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "How far in advance should I book?", "answer": "We recommend booking 1–2 weeks ahead for standard visits and 2–3 months ahead for bridal or event packages." },
+    { "id": "f2", "question": "What's your cancellation policy?", "answer": "We ask for 24 hours' notice for cancellations or rescheduling to avoid a cancellation fee." },
+    { "id": "f3", "question": "Do you use cruelty-free products?", "answer": "Yes, every product line we carry — from color to skincare — is cruelty-free and professional grade." },
+    { "id": "f4", "question": "Can I request a specific stylist?", "answer": "Absolutely, you can request any stylist by name when booking online or by phone." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Isabelle Moreau", "role": "Founder & Master Colorist", "bio": "Trained in Paris, 18 years specializing in balayage and color correction.", "avatarSeed": "isabelle-moreau" },
+    { "id": "tm2", "name": "Jade Kim", "role": "Lead Esthetician", "bio": "Skin health specialist with a focus on results-driven facials.", "avatarSeed": "jade-kim" },
+    { "id": "tm3", "name": "Sofia Marchetti", "role": "Bridal & Event Director", "bio": "Has styled over 400 wedding parties across the region.", "avatarSeed": "sofia-marchetti" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "How To Make Your Blowout Last Longer", "excerpt": "Simple nighttime habits that stretch your salon look for days.", "date": "2026-06-01", "readMinutes": 3, "category": "Hair Care" },
+    { "id": "b2", "title": "Choosing The Right Facial For Your Skin Type", "excerpt": "A quick guide to matching treatments with your skin's actual needs.", "date": "2026-05-16", "readMinutes": 5, "category": "Skincare" },
+    { "id": "b3", "title": "Bridal Beauty Timeline: What To Book And When", "excerpt": "A month-by-month countdown so nothing is left to the last minute.", "date": "2026-04-29", "readMinutes": 6, "category": "Bridal" }
+  ],
+  "contact": {
+    "address": "76 Lumière Court, Charleston, SC 29401",
+    "phone": "+1 (843) 555-0133",
+    "email": "book@lumieresalonspa.com",
+    "hours": "Tue–Sat 9AM–7PM · Sun 10AM–4PM",
+    "mapQuery": "Charleston, SC salon spa",
+    "whatsappNumber": "18435550133"
+  },
+  "ctaTitle": "Your Chair Is Waiting",
+  "ctaSubtitle": "Book online in under a minute and pick the stylist that's right for you.",
+  "seo": {
+    "title": "Lumière Salon & Spa | Hair, Skin & Spa Treatments",
+    "description": "Luxury hair color, facials, massage, and bridal styling at Lumière Salon & Spa in Charleston. Book your appointment online today.",
+    "keywords": ["hair salon", "spa near me", "facial treatments", "bridal hair and makeup", "balayage specialist"],
+    "ogImageQuery": "luxury spa interior soft light relaxing",
+    "schemaType": "HealthAndBeautyBusiness"
+  }
+}

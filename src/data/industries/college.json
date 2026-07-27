@@ -1,0 +1,89 @@
+{
+  "id": "college",
+  "category": "Education",
+  "companyName": "Northstar College",
+  "tagline": "Future-ready learning for ambitious minds.",
+  "logoInitial": "NC",
+  "heroTitle": "Give Students A Campus Experience Built For Tomorrow",
+  "heroHighlight": "Built For Tomorrow",
+  "heroSubtitle": "From career-focused programs to vibrant student life, Northstar College helps learners grow into confident, capable professionals.",
+  "heroCtaPrimary": "Explore Programs",
+  "heroCtaSecondary": "Request Info",
+  "heroImageQuery": "college campus modern university",
+  "aboutTitle": "A Modern College Experience With Real-World Impact",
+  "aboutBody": "Northstar College combines rigorous academics with hands-on industry exposure, flexible learning pathways, and a supportive community. Students are prepared not just for graduation, but for meaningful careers and leadership roles.",
+  "aboutImageQuery": "university students campus learning",
+  "theme": {
+    "primary": "22 163 74",
+    "secondary": "15 23 42",
+    "accent": "14 165 233",
+    "surface": "250 250 250",
+    "surfaceMuted": "241 245 249",
+    "ink": "15 23 42",
+    "inkMuted": "71 85 105",
+    "radius": "0.95rem",
+    "headingFont": "Playfair Display",
+    "bodyFont": "Manrope",
+    "mood": "cool"
+  },
+  "stats": [
+    { "id": "s1", "label": "Students", "value": 4200, "icon": "GraduationCap" },
+    { "id": "s2", "label": "Career Partnerships", "value": 180, "icon": "Handshake" },
+    { "id": "s3", "label": "Programs", "value": 36, "icon": "BookOpen" },
+    { "id": "s4", "label": "Placement Rate", "value": 96, "suffix": "%", "icon": "Target" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "Undergraduate Pathways", "description": "Flexible majors and interdisciplinary programs designed for modern careers.", "icon": "BookOpen" },
+    { "id": "sv2", "title": "Career Launch Lab", "description": "Internships, mentors, and employer networking built into every degree path.", "icon": "Briefcase" },
+    { "id": "sv3", "title": "Student Life & Leadership", "description": "Clubs, innovation spaces, wellness programs, and campus traditions.", "icon": "Users" },
+    { "id": "sv4", "title": "Online + On-Campus Learning", "description": "A blended experience that supports students with different schedules and goals.", "icon": "Laptop" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "Campus skyline", "query": "college campus buildings" },
+    { "id": "g2", "caption": "Library learning", "query": "university library students" },
+    { "id": "g3", "caption": "Innovation lab", "query": "college technology lab" },
+    { "id": "g4", "caption": "Student events", "query": "college campus events" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Liam Carter", "role": "Computer Science Graduate", "quote": "The practical experience and support I got here helped me land my dream role immediately.", "rating": 5, "avatarSeed": "liam-carter" },
+    { "id": "t2", "name": "Sana Ahmed", "role": "Business Student", "quote": "The mentorship and flexible learning options gave me the confidence to build my own path.", "rating": 5, "avatarSeed": "sana-ahmed" },
+    { "id": "t3", "name": "Noah Rivera", "role": "Alumni Mentor", "quote": "Northstar helped me become the kind of leader companies now seek out.", "rating": 5, "avatarSeed": "noah-rivera" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "Foundations", "price": "$8,500", "period": "/yr", "description": "Core academic access and campus resources.", "features": ["Enrollment support", "Campus access", "Student advising"], "ctaLabel": "Apply Now" },
+    { "id": "p2", "name": "Momentum", "price": "$12,500", "period": "/yr", "description": "A richer learning experience with career preparation built in.", "features": ["Everything in Foundations", "Internship placement", "Leadership workshops"], "highlighted": true, "ctaLabel": "Choose Momentum" },
+    { "id": "p3", "name": "Launch", "price": "$16,000", "period": "/yr", "description": "Full access to advanced programs and premium student services.", "features": ["Everything in Momentum", "Mentor program", "Career transition support"], "ctaLabel": "Get Started" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "What programs do you offer?", "answer": "We offer undergraduate pathways across business, technology, health sciences, and the liberal arts." },
+    { "id": "f2", "question": "How do you support career outcomes?", "answer": "Our career launch lab connects students to internships, mentors, and employer partners from day one." },
+    { "id": "f3", "question": "Is online learning available?", "answer": "Yes — many courses are available in blended formats to support modern students and working learners." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Dr. Priya Shah", "role": "Provost", "bio": "Leads academic strategy with a focus on innovation, excellence, and student success.", "avatarSeed": "priya-shah" },
+    { "id": "tm2", "name": "Daniel Brooks", "role": "Director of Career Services", "bio": "Builds employer partnerships and prepares students for meaningful careers.", "avatarSeed": "daniel-brooks" },
+    { "id": "tm3", "name": "Aria Gomez", "role": "Student Experience Lead", "bio": "Creates a campus life that supports belonging, wellness, and leadership.", "avatarSeed": "aria-gomez" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "What Employers Want From New Graduates", "excerpt": "The skills that matter most are shifting fast — here is what students should focus on.", "date": "2026-06-14", "readMinutes": 5, "category": "Career" },
+    { "id": "b2", "title": "Why Flexible Learning Is Here To Stay", "excerpt": "Students thrive when universities offer both rigor and adaptability.", "date": "2026-05-24", "readMinutes": 4, "category": "Education" },
+    { "id": "b3", "title": "How Campus Culture Shapes Student Success", "excerpt": "A strong community can be just as important as strong academics.", "date": "2026-05-02", "readMinutes": 4, "category": "Student Life" }
+  ],
+  "contact": {
+    "address": "900 Scholar Avenue, Denver, CO 80204",
+    "phone": "+1 (303) 555-0190",
+    "email": "admissions@northstarcollege.edu",
+    "hours": "Mon–Fri 8AM–6PM",
+    "mapQuery": "Denver CO college",
+    "whatsappNumber": "13035550190"
+  },
+  "ctaTitle": "Start Your Next Chapter With Northstar",
+  "ctaSubtitle": "Apply today and see how a future-ready college experience can open doors.",
+  "seo": {
+    "title": "Northstar College | Future-Ready Education",
+    "description": "Explore a modern college experience with hands-on learning, strong career support, and vibrant campus life.",
+    "keywords": ["college", "university", "education", "career prep", "student life"],
+    "ogImageQuery": "modern university campus",
+    "schemaType": "LocalBusiness"
+  }
+}

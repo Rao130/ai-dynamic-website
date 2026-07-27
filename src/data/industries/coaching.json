@@ -1,0 +1,89 @@
+{
+  "id": "coaching",
+  "category": "Education",
+  "companyName": "PeakEdge Coaching",
+  "tagline": "Results-driven coaching for ambitious learners.",
+  "logoInitial": "PE",
+  "heroTitle": "Turn Potential Into Performance With Expert Coaching",
+  "heroHighlight": "Performance",
+  "heroSubtitle": "We help students and professionals sharpen skills, build confidence, and achieve measurable progress through focused guidance.",
+  "heroCtaPrimary": "Book a Strategy Call",
+  "heroCtaSecondary": "See Programs",
+  "heroImageQuery": "coaching session mentor students",
+  "aboutTitle": "Coaching That Makes Progress Feel Clear And Achievable",
+  "aboutBody": "PeakEdge Coaching delivers structured mentorship, practical frameworks, and accountability for learners preparing for exams, interviews, leadership roles, or major life transitions.",
+  "aboutImageQuery": "mentor coaching session office",
+  "theme": {
+    "primary": "124 58 237",
+    "secondary": "17 24 39",
+    "accent": "45 212 191",
+    "surface": "248 250 252",
+    "surfaceMuted": "226 232 240",
+    "ink": "15 23 42",
+    "inkMuted": "71 85 105",
+    "radius": "0.85rem",
+    "headingFont": "Sora",
+    "bodyFont": "Inter",
+    "mood": "cool"
+  },
+  "stats": [
+    { "id": "s1", "label": "Students Guided", "value": 3600, "icon": "Users" },
+    { "id": "s2", "label": "Average Score Lift", "value": 23, "suffix": "%", "icon": "TrendingUp" },
+    { "id": "s3", "label": "Coaching Tracks", "value": 8, "icon": "Compass" },
+    { "id": "s4", "label": "Years Training", "value": 12, "icon": "Sparkles" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "Exam Prep", "description": "Focused programs for entrance exams, certifications, and academic milestones.", "icon": "BookOpen" },
+    { "id": "sv2", "title": "Interview Coaching", "description": "Boost confidence with mock interviews, feedback, and proven storytelling techniques.", "icon": "Briefcase" },
+    { "id": "sv3", "title": "Leadership Workshops", "description": "Build communication, decision-making, and presentation skills for real growth.", "icon": "Users" },
+    { "id": "sv4", "title": "Personalized Mentoring", "description": "One-to-one support tailored to your goals, pace, and challenges.", "icon": "HeartHandshake" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "One-to-one coaching", "query": "mentor coaching session" },
+    { "id": "g2", "caption": "Study group", "query": "students study group" },
+    { "id": "g3", "caption": "Leadership workshop", "query": "leadership workshop team" },
+    { "id": "g4", "caption": "Online coaching", "query": "online mentoring laptop" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Riya Verma", "role": "Exam Prep Student", "quote": "The coaching structure made my preparation feel manageable and far more focused.", "rating": 5, "avatarSeed": "riya-verma" },
+    { "id": "t2", "name": "Dev Singh", "role": "Career Aspirant", "quote": "I went from nervous to confident in just a few sessions — the results were obvious.", "rating": 5, "avatarSeed": "dev-singh" },
+    { "id": "t3", "name": "Nadia Flores", "role": "Leadership Client", "quote": "Every session gave me practical tools I could use immediately in work and life.", "rating": 5, "avatarSeed": "nadia-flores" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "Starter", "price": "$199", "period": "/session", "description": "A focused first session with action-oriented guidance.", "features": ["Initial assessment", "Goal mapping", "Action plan"], "ctaLabel": "Start Here" },
+    { "id": "p2", "name": "Growth", "price": "$599", "period": "/month", "description": "Ongoing coaching for steady progress and accountability.", "features": ["Weekly sessions", "Progress tracking", "Resource library"], "highlighted": true, "ctaLabel": "Choose Growth" },
+    { "id": "p3", "name": "Elite", "price": "$1,200", "period": "/month", "description": "High-touch support for ambitious clients with big goals.", "features": ["Everything in Growth", "Priority support", "Custom strategy sprint"], "ctaLabel": "Go Elite" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "Who is coaching best for?", "answer": "Students, professionals, and leaders who want clarity, structure, and measurable progress." },
+    { "id": "f2", "question": "Do you offer online sessions?", "answer": "Yes — we run virtual and in-person sessions depending on the program and client preference." },
+    { "id": "f3", "question": "How quickly can I expect results?", "answer": "Many clients feel more confident and focused within the first few sessions, while bigger outcomes build over time." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Aisha Patel", "role": "Founder & Coach", "bio": "Known for practical guidance and a calm, structured coaching style.", "avatarSeed": "aisha-patel" },
+    { "id": "tm2", "name": "Jordan Cole", "role": "Learning Strategist", "bio": "Helps clients build habits and systems that sustain long-term growth.", "avatarSeed": "jordan-cole" },
+    { "id": "tm3", "name": "Mina Alvarez", "role": "Client Success Lead", "bio": "Keeps every engagement aligned, personalized, and deeply supportive.", "avatarSeed": "mina-alvarez" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "Why Accountability Changes Everything", "excerpt": "The right support system can turn intention into real momentum.", "date": "2026-06-11", "readMinutes": 4, "category": "Growth" },
+    { "id": "b2", "title": "How To Prepare For A High-Stakes Interview", "excerpt": "A calm, practiced approach can make all the difference under pressure.", "date": "2026-05-19", "readMinutes": 5, "category": "Career" },
+    { "id": "b3", "title": "The 3 Habits That Improve Any Learning Routine", "excerpt": "Small routines create outsized results over time.", "date": "2026-05-01", "readMinutes": 4, "category": "Learning" }
+  ],
+  "contact": {
+    "address": "88 Mentor Lane, Seattle, WA 98101",
+    "phone": "+1 (206) 555-0111",
+    "email": "hello@peakedgecoaching.com",
+    "hours": "Mon–Fri 9AM–7PM",
+    "mapQuery": "Seattle coaching studio",
+    "whatsappNumber": "12065550111"
+  },
+  "ctaTitle": "Start Your Next Breakthrough",
+  "ctaSubtitle": "Book a call and let’s map out the next step with confidence.",
+  "seo": {
+    "title": "PeakEdge Coaching | Coaching That Turns Potential Into Results",
+    "description": "Discover coaching for exams, interviews, leadership, and personal growth with a clear plan and supportive guidance.",
+    "keywords": ["coaching", "mentor", "exam prep", "leadership", "career coaching"],
+    "ogImageQuery": "mentor coaching session",
+    "schemaType": "LocalBusiness"
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://shapeshift-agency-demo.vercel.app/sitemap.xml

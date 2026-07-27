@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Default (agency-landing) theme tokens. These are overwritten at
+  runtime by IndustryContext whenever a business is selected — see
+  applyTheme() there. Keeping sensible defaults here means the app
+  never flashes unstyled content before hydration.
+*/
+:root {
+  --brand-primary: 99 102 241; /* indigo-500 */
+  --brand-secondary: 17 17 27;
+  --brand-accent: 236 72 153; /* fuchsia-500 */
+  --surface: 255 255 255;
+  --surface-muted: 244 244 248;
+  --ink: 17 17 24;
+  --ink-muted: 100 100 116;
+  --radius: 1rem;
+  --font-heading: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+.dark {
+  --surface: 10 10 16;
+  --surface-muted: 22 22 32;
+  --ink: 245 245 250;
+  --ink-muted: 156 156 176;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: rgb(var(--surface));
+  color: rgb(var(--ink));
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background-color: rgb(var(--brand-primary) / 0.3);
+  color: rgb(var(--ink));
+}
+
+/* Slim, brand-colored scrollbar (WebKit) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--surface-muted));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--brand-primary) / 0.5);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--brand-primary) / 0.8);
+}
+
+/* Respect reduced-motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

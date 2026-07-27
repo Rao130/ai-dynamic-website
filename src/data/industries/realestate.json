@@ -1,0 +1,94 @@
+{
+  "id": "realestate",
+  "category": "Real Estate",
+  "companyName": "Meridian Properties",
+  "tagline": "Homes That Move You.",
+  "logoInitial": "MP",
+  "heroTitle": "Find A Home That Feels Like You",
+  "heroHighlight": "Feels Like You",
+  "heroSubtitle": "Curated listings, sharp negotiation, and a team that treats your biggest purchase like it's the only one that matters.",
+  "heroCtaPrimary": "Browse Listings",
+  "heroCtaSecondary": "Book a Consultation",
+  "heroImageQuery": "modern luxury home exterior sunset",
+  "aboutTitle": "Local Expertise, National Reach",
+  "aboutBody": "Meridian Properties has closed over $1.2 billion in residential and commercial transactions across the metro area. We pair deep neighborhood knowledge with a modern, data-driven approach to pricing and marketing — so whether you're buying your first home or selling a portfolio, you get an unfair advantage.",
+  "aboutImageQuery": "real estate agent handing keys clients",
+  "theme": {
+    "primary": "15 76 92",
+    "secondary": "10 30 40",
+    "accent": "199 168 105",
+    "surface": "248 250 249",
+    "surfaceMuted": "231 238 236",
+    "ink": "17 24 27",
+    "inkMuted": "90 104 108",
+    "radius": "0.5rem",
+    "headingFont": "DM Serif Display",
+    "bodyFont": "Inter",
+    "mood": "cool"
+  },
+  "stats": [
+    { "id": "s1", "label": "Properties Sold", "value": 2400, "suffix": "+", "icon": "Home" },
+    { "id": "s2", "label": "Total Sales Volume", "value": 1.2, "suffix": "B+", "icon": "TrendingUp" },
+    { "id": "s3", "label": "Avg. Days on Market", "value": 14, "icon": "Clock" },
+    { "id": "s4", "label": "Client Satisfaction", "value": 98, "suffix": "%", "icon": "Star" }
+  ],
+  "services": [
+    { "id": "sv1", "title": "Residential Sales", "description": "Full-service listing and buying representation for homes of every size.", "icon": "Home" },
+    { "id": "sv2", "title": "Luxury Portfolio", "description": "Discreet, white-glove service for high-value properties.", "icon": "Gem" },
+    { "id": "sv3", "title": "Property Management", "description": "End-to-end management for rental and investment properties.", "icon": "KeyRound" },
+    { "id": "sv4", "title": "Commercial Real Estate", "description": "Leasing and acquisition for office, retail, and industrial space.", "icon": "Building2" },
+    { "id": "sv5", "title": "Relocation Services", "description": "Full support for clients moving into or out of the metro area.", "icon": "Plane" },
+    { "id": "sv6", "title": "Market Valuation", "description": "Data-driven pricing analysis to sell fast and for top dollar.", "icon": "LineChart" }
+  ],
+  "gallery": [
+    { "id": "g1", "caption": "Featured listing — hillside villa", "query": "luxury villa modern architecture pool" },
+    { "id": "g2", "caption": "Downtown penthouse", "query": "penthouse interior city view" },
+    { "id": "g3", "caption": "Family home", "query": "suburban family home exterior" },
+    { "id": "g4", "caption": "Open house day", "query": "real estate open house sign" },
+    { "id": "g5", "caption": "Waterfront property", "query": "waterfront house lake view" },
+    { "id": "g6", "caption": "Modern kitchen staging", "query": "modern kitchen interior staging" }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Grace Liu", "role": "First-Time Buyer", "quote": "They found us a home in a bidding war market and got it $20k under asking. Incredible negotiators.", "rating": 5, "avatarSeed": "grace-liu" },
+    { "id": "t2", "name": "Robert Kane", "role": "Seller, Downtown Loft", "quote": "Sold in 6 days over asking. Their marketing and staging advice made all the difference.", "rating": 5, "avatarSeed": "robert-kane" },
+    { "id": "t3", "name": "The Alvarez Family", "role": "Relocation Clients", "quote": "Moving across the country was stressful, but Meridian handled everything, right down to the school district research.", "rating": 5, "avatarSeed": "alvarez-family" }
+  ],
+  "pricing": [
+    { "id": "p1", "name": "Buyer Representation", "price": "Free", "description": "For home buyers — no cost to you.", "features": ["Personalized property search", "Offer strategy & negotiation", "Full closing support"], "ctaLabel": "Start Searching" },
+    { "id": "p2", "name": "Standard Listing", "price": "5%", "description": "Full-service selling package.", "features": ["Professional photography", "MLS + premium ad placement", "Open houses & showings", "Negotiation & closing support"], "highlighted": true, "ctaLabel": "List My Home" },
+    { "id": "p3", "name": "Luxury Portfolio", "price": "Custom", "description": "White-glove service for high-value homes.", "features": ["Cinematic property video", "Private buyer network access", "Global luxury syndication", "Dedicated concierge agent"], "ctaLabel": "Talk To Us" }
+  ],
+  "faqs": [
+    { "id": "f1", "question": "How much does it cost to work with a buyer's agent?", "answer": "In most transactions, buyer representation is free to you — our commission is paid through the transaction, not out of your pocket." },
+    { "id": "f2", "question": "How do you determine listing price?", "answer": "We run a comparative market analysis using recent comparable sales, current inventory, and neighborhood demand trends." },
+    { "id": "f3", "question": "Do you handle out-of-state or relocation buyers?", "answer": "Yes, our relocation team regularly coordinates virtual tours, timeline planning, and local logistics for out-of-state clients." },
+    { "id": "f4", "question": "How long does closing typically take?", "answer": "Most transactions close within 30–45 days of an accepted offer, depending on financing and inspection timelines." }
+  ],
+  "team": [
+    { "id": "tm1", "name": "Victoria Hale", "role": "Broker & Founder", "bio": "20 years in luxury residential real estate across three states.", "avatarSeed": "victoria-hale" },
+    { "id": "tm2", "name": "Marcus Bell", "role": "Head of Commercial", "bio": "Specialist in office and retail leasing transactions.", "avatarSeed": "marcus-bell" },
+    { "id": "tm3", "name": "Naomi Osei", "role": "Relocation Director", "bio": "Guides 100+ relocating families through their move each year.", "avatarSeed": "naomi-osei" }
+  ],
+  "blog": [
+    { "id": "b1", "title": "Is Now A Good Time To Buy? A Market Update", "excerpt": "What current interest rates and inventory mean for buyers this quarter.", "date": "2026-06-12", "readMinutes": 6, "category": "Market Trends" },
+    { "id": "b2", "title": "5 Staging Tips That Actually Raise Sale Price", "excerpt": "Small, low-cost changes that make the biggest difference to buyers.", "date": "2026-05-25", "readMinutes": 4, "category": "Selling Tips" },
+    { "id": "b3", "title": "A First-Time Buyer's Guide To Making An Offer", "excerpt": "How to structure a competitive offer without overextending your budget.", "date": "2026-05-06", "readMinutes": 7, "category": "Buying Guide" }
+  ],
+  "contact": {
+    "address": "500 Meridian Tower, Suite 1800, Miami, FL 33131",
+    "phone": "+1 (305) 555-0177",
+    "email": "info@meridianproperties.com",
+    "hours": "Mon–Sat 9AM–7PM · Sun by appointment",
+    "mapQuery": "Miami, FL real estate agency",
+    "whatsappNumber": "13055550177"
+  },
+  "ctaTitle": "Let's Find Your Next Address",
+  "ctaSubtitle": "Book a free consultation with a Meridian agent this week.",
+  "seo": {
+    "title": "Meridian Properties | Luxury & Residential Real Estate",
+    "description": "Buy, sell, or invest with Meridian Properties. Explore curated listings and expert real estate representation in Miami.",
+    "keywords": ["real estate agent Miami", "homes for sale", "luxury real estate", "property management", "commercial real estate"],
+    "ogImageQuery": "modern luxury home exterior sunset",
+    "schemaType": "RealEstateAgent"
+  }
+}
