@@ -54,6 +54,52 @@ body {
   color: rgb(var(--ink));
 }
 
+/* Live website customizer visual treatments. */
+[data-visual-style="glass"] .customizable-card {
+  background-color: rgb(var(--surface) / 0.65);
+  border-color: rgb(255 255 255 / 0.2);
+  backdrop-filter: blur(18px);
+}
+
+[data-visual-style="aurora"] .hero-orb {
+  opacity: 0.8;
+  filter: blur(72px) saturate(1.35);
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0.35;
+  filter: blur(52px);
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.hero-orb-one { width: 20rem; height: 20rem; top: 8%; left: -8rem; background: rgb(var(--brand-primary) / 0.65); }
+.hero-orb-two { width: 17rem; height: 17rem; right: -5rem; bottom: 8%; background: rgb(var(--brand-accent) / 0.55); }
+
+[data-motion="dynamic"] .hero-orb-one { animation: drift 8s ease-in-out infinite alternate; }
+[data-motion="dynamic"] .hero-orb-two { animation: drift 10s ease-in-out -3s infinite alternate-reverse; }
+[data-motion="cinematic"] .hero-orb-one { animation: cinematicDrift 14s cubic-bezier(.4,0,.2,1) infinite alternate; }
+[data-motion="cinematic"] .hero-orb-two { animation: cinematicDrift 17s cubic-bezier(.4,0,.2,1) -5s infinite alternate-reverse; }
+[data-motion="cinematic"] .cinematic-image { transform: scale(1.04); animation: cinematicZoom 16s ease-in-out infinite alternate; }
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(4rem, 2rem, 0) scale(1.12); }
+}
+
+@keyframes cinematicDrift {
+  0% { transform: translate3d(-1rem, -1rem, 0) scale(0.95); }
+  55% { transform: translate3d(6rem, 2rem, 0) scale(1.18); }
+  100% { transform: translate3d(1rem, 7rem, 0) scale(1); }
+}
+
+@keyframes cinematicZoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.16); }
+}
+
 body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;

@@ -25,14 +25,38 @@ interface IndustryContextValue {
   toggleFavorite: (id: string) => void;
   recents: string[];
   isTransitioning: boolean;
+  customization: WebsiteCustomization;
+  updateCustomization: (updates: Partial<WebsiteCustomization>) => void;
+  resetCustomization: () => void;
 }
+
+export type WebsiteCustomization = {
+  colorMode: "original" | "ocean" | "violet" | "sunset" | "forest";
+  shape: "soft" | "round" | "sharp";
+  visualStyle: "clean" | "glass" | "aurora";
+  motion: "calm" | "dynamic" | "cinematic";
+};
 
 const IndustryContext = createContext<IndustryContextValue | null>(null);
 
 const FAVORITES_KEY = "shapeshift.favorites";
 const RECENTS_KEY = "shapeshift.recents";
 const ACTIVE_KEY = "shapeshift.activeIndustry";
+const CUSTOMIZATION_KEY = "shapeshift.customization";
 const MAX_RECENTS = 5;
+const DEFAULT_CUSTOMIZATION: WebsiteCustomization = {
+  colorMode: "original",
+  shape: "soft",
+  visualStyle: "clean",
+  motion: "calm",
+};
+
+const COLOR_PRESETS: Record<Exclude<WebsiteCustomization["colorMode"], "original">, [string, string]> = {
+  ocean: ["8 145 178", "45 212 191"],
+  violet: ["124 58 237", "244 114 182"],
+  sunset: ["234 88 12", "251 191 36"],
+  forest: ["22 101 52", "132 204 22"],
+};
 
 /**
  * Converts an industry's ThemeTokens into CSS custom properties and
@@ -41,11 +65,13 @@ const MAX_RECENTS = 5;
  * instantly repaints — this single effect is what makes "the entire
  * website transforms, no reload" actually happen.
  */
-function applyTheme(industry: IndustryContent | null) {
+function applyTheme(industry: IndustryContent | null, customization: WebsiteCustomization) {
   const root = document.documentElement;
   if (!industry) {
     root.removeAttribute("data-industry");
     root.removeAttribute("data-mood");
+    root.removeAttribute("data-visual-style");
+    root.removeAttribute("data-motion");
     [
       "--brand-primary",
       "--brand-secondary",
@@ -61,20 +87,23 @@ function applyTheme(industry: IndustryContent | null) {
     return;
   }
   const t = industry.theme;
-  root.style.setProperty("--brand-primary", t.primary);
+  const preset = customization.colorMode === "original" ? null : COLOR_PRESETS[customization.colorMode];
+  root.style.setProperty("--brand-primary", preset?.[0] ?? t.primary);
   root.style.setProperty("--brand-secondary", t.secondary);
-  root.style.setProperty("--brand-accent", t.accent);
+  root.style.setProperty("--brand-accent", preset?.[1] ?? t.accent);
   // Do not set --surface / --ink directly here. Those are UI-mode tokens
   // controlled by .dark; these retain the industry's light-mode palette.
   root.style.setProperty("--industry-surface", t.surface);
   root.style.setProperty("--industry-surface-muted", t.surfaceMuted);
   root.style.setProperty("--industry-ink", t.ink);
   root.style.setProperty("--industry-ink-muted", t.inkMuted);
-  root.style.setProperty("--radius", t.radius);
+  root.style.setProperty("--radius", customization.shape === "round" ? "1.75rem" : customization.shape === "sharp" ? "0.25rem" : t.radius);
   root.style.setProperty("--font-heading", `"${t.headingFont}", system-ui, sans-serif`);
   root.style.setProperty("--font-body", `"${t.bodyFont}", system-ui, sans-serif`);
   root.setAttribute("data-industry", industry.id);
   root.setAttribute("data-mood", t.mood);
+  root.setAttribute("data-visual-style", customization.visualStyle);
+  root.setAttribute("data-motion", customization.motion);
 }
 
 export function IndustryProvider({ children }: { children: ReactNode }) {
@@ -82,6 +111,7 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recents, setRecents] = useState<string[]>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [customization, setCustomization] = useState<WebsiteCustomization>(DEFAULT_CUSTOMIZATION);
   const [hydrated, setHydrated] = useState(false);
 
   // Hydrate persisted state from localStorage on mount (client only).
@@ -95,6 +125,8 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
       if (storedActive && getIndustryById(storedActive)) {
         setIndustryIdState(storedActive);
       }
+      const storedCustomization = localStorage.getItem(CUSTOMIZATION_KEY);
+      if (storedCustomization) setCustomization({ ...DEFAULT_CUSTOMIZATION, ...JSON.parse(storedCustomization) });
     } catch {
       // localStorage unavailable (e.g. privacy mode) — fail silently, app still works
     } finally {
@@ -110,8 +142,29 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
   // Repaint the whole app whenever the active industry changes.
   useEffect(() => {
     if (!hydrated) return;
-    applyTheme(industry);
-  }, [industry, hydrated]);
+    applyTheme(industry, customization);
+  }, [industry, customization, hydrated]);
+
+  const updateCustomization = useCallback((updates: Partial<WebsiteCustomization>) => {
+    setCustomization((current) => {
+      const next = { ...current, ...updates };
+      try {
+        localStorage.setItem(CUSTOMIZATION_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }, []);
+
+  const resetCustomization = useCallback(() => {
+    setCustomization(DEFAULT_CUSTOMIZATION);
+    try {
+      localStorage.removeItem(CUSTOMIZATION_KEY);
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   const setIndustryId = useCallback((id: string | null) => {
     setIsTransitioning(true);
@@ -163,6 +216,9 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
     toggleFavorite,
     recents,
     isTransitioning,
+    customization,
+    updateCustomization,
+    resetCustomization,
   };
 
   return <IndustryContext.Provider value={value}>{children}</IndustryContext.Provider>;

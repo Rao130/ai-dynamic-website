@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu, X, ArrowLeft } from "lucide-react";
 import { Container } from "@/components/ui/Layout";
@@ -95,6 +96,12 @@ export function Header() {
             </button>
           )}
           <ThemeToggle />
+          <Link
+            href="/customize"
+            className="rounded-full border border-ink/10 bg-surface-muted/80 px-3 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-primary hover:text-brand-primary"
+          >
+            Customize
+          </Link>
           {industry && (
             <Button size="sm" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
               {industry.heroCtaPrimary}
@@ -132,6 +139,9 @@ export function Header() {
               ))}
             <div className="flex items-center gap-3 pt-2">
               <ThemeToggle />
+              <Link href="/customize" onClick={() => setMobileOpen(false)} className="text-xs font-bold text-ink">
+                Customize
+              </Link>
               {industry && (
                 <button
                   onClick={() => {

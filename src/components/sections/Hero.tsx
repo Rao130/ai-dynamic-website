@@ -15,6 +15,8 @@ export function Hero({ industry }: { industry: IndustryContent }) {
   return (
     <section className="relative overflow-hidden pt-40 pb-24 lg:pt-48 lg:pb-32">
       <div className="absolute inset-0 bg-brand-radial" />
+      <div className="hero-orb hero-orb-one" />
+      <div className="hero-orb hero-orb-two" />
       <div className="absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand-primary/20 blur-[120px]" />
 
       <Container className="relative grid items-center gap-16 lg:grid-cols-2">
@@ -96,7 +98,7 @@ export function Hero({ industry }: { industry: IndustryContent }) {
               fill
               priority
               sizes="(max-width: 1024px) 90vw, 45vw"
-              className="object-cover"
+              className="cinematic-image object-cover transition-transform duration-1000"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           </div>

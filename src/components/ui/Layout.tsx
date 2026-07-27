@@ -56,7 +56,7 @@ export function GlassCard({ className, children, ...props }: HTMLAttributes<HTML
   return (
     <div
       className={cn(
-        "rounded-brand border border-white/10 bg-surface/60 backdrop-blur-xl shadow-glass",
+        "customizable-card rounded-brand border border-white/10 bg-surface/60 backdrop-blur-xl shadow-glass",
         "transition-all duration-300",
         className
       )}
