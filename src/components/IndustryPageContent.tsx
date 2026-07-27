@@ -18,19 +18,29 @@ import type { IndustryContent } from "@/data/types";
  * child re-renders with new copy, imagery, and theme.
  */
 export function IndustryPageContent({ industry }: { industry: IndustryContent }) {
+  const sections = [
+    <Hero key="hero" industry={industry} />, <About key="about" industry={industry} />, <Services key="services" industry={industry} />,
+    <Gallery key="gallery" industry={industry} />, <Testimonials key="testimonials" industry={industry} />, <Pricing key="pricing" industry={industry} />,
+    <Team key="team" industry={industry} />, <Blog key="blog" industry={industry} />, <FAQ key="faq" industry={industry} />,
+    <CTA key="cta" industry={industry} />, <Contact key="contact" industry={industry} />,
+  ];
+
   return (
     <>
-      <Hero industry={industry} />
-      <About industry={industry} />
-      <Services industry={industry} />
-      <Gallery industry={industry} />
-      <Testimonials industry={industry} />
-      <Pricing industry={industry} />
-      <Team industry={industry} />
-      <Blog industry={industry} />
-      <FAQ industry={industry} />
-      <CTA industry={industry} />
-      <Contact industry={industry} />
+      {sections.map((section, index) => (
+        <motion.div
+          key={section.key}
+          initial={{ opacity: 0, y: 30, scale: 0.985 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.7, delay: index === 0 ? 0 : 0.04, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {section}
+        </motion.div>
+      ))}
     </>
   );
 }
+"use client";
+
+import { motion } from "framer-motion";

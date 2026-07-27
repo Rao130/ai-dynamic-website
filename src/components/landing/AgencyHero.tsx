@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Layout";
 import { Button } from "@/components/ui/Button";
 import { ParticleBackground } from "@/components/chrome/ParticleBackground";
@@ -86,9 +87,9 @@ export function AgencyHero() {
             Explore Live Demos
             <ArrowDown className="h-4 w-4" />
           </Button>
-          <Button variant="outline" size="lg" className="border-ink/20 text-ink hover:bg-surface-muted">
-            View Our Work
-          </Button>
+          <Link href="/create" className="inline-flex items-center justify-center rounded-brand border border-ink/20 px-8 py-4 text-base font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface-muted">
+            Create Your Website
+          </Link>
         </motion.div>
 
         <motion.div

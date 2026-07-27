@@ -28,6 +28,7 @@ interface IndustryContextValue {
   customization: WebsiteCustomization;
   updateCustomization: (updates: Partial<WebsiteCustomization>) => void;
   resetCustomization: () => void;
+  createWebsite: (industryId: string, businessName: string, tagline: string) => void;
 }
 
 export type WebsiteCustomization = {
@@ -43,6 +44,7 @@ const FAVORITES_KEY = "shapeshift.favorites";
 const RECENTS_KEY = "shapeshift.recents";
 const ACTIVE_KEY = "shapeshift.activeIndustry";
 const CUSTOMIZATION_KEY = "shapeshift.customization";
+const WEBSITE_BRIEF_KEY = "shapeshift.websiteBrief";
 const MAX_RECENTS = 5;
 const DEFAULT_CUSTOMIZATION: WebsiteCustomization = {
   colorMode: "original",
@@ -50,6 +52,8 @@ const DEFAULT_CUSTOMIZATION: WebsiteCustomization = {
   visualStyle: "clean",
   motion: "calm",
 };
+
+type WebsiteBrief = { industryId: string; businessName: string; tagline: string } | null;
 
 const COLOR_PRESETS: Record<Exclude<WebsiteCustomization["colorMode"], "original">, [string, string]> = {
   ocean: ["8 145 178", "45 212 191"],
@@ -112,6 +116,7 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
   const [recents, setRecents] = useState<string[]>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [customization, setCustomization] = useState<WebsiteCustomization>(DEFAULT_CUSTOMIZATION);
+  const [websiteBrief, setWebsiteBrief] = useState<WebsiteBrief>(null);
   const [hydrated, setHydrated] = useState(false);
 
   // Hydrate persisted state from localStorage on mount (client only).
@@ -127,6 +132,8 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
       }
       const storedCustomization = localStorage.getItem(CUSTOMIZATION_KEY);
       if (storedCustomization) setCustomization({ ...DEFAULT_CUSTOMIZATION, ...JSON.parse(storedCustomization) });
+      const storedBrief = localStorage.getItem(WEBSITE_BRIEF_KEY);
+      if (storedBrief) setWebsiteBrief(JSON.parse(storedBrief));
     } catch {
       // localStorage unavailable (e.g. privacy mode) — fail silently, app still works
     } finally {
@@ -134,10 +141,11 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const industry = useMemo(
-    () => (industryId ? getIndustryById(industryId) ?? null : null),
-    [industryId]
-  );
+  const industry = useMemo(() => {
+    const selected = industryId ? getIndustryById(industryId) ?? null : null;
+    if (!selected || websiteBrief?.industryId !== selected.id) return selected;
+    return { ...selected, companyName: websiteBrief.businessName || selected.companyName, tagline: websiteBrief.tagline || selected.tagline };
+  }, [industryId, websiteBrief]);
 
   // Repaint the whole app whenever the active industry changes.
   useEffect(() => {
@@ -164,6 +172,18 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore */
     }
+  }, []);
+
+  const createWebsite = useCallback((nextIndustryId: string, businessName: string, tagline: string) => {
+    const brief = { industryId: nextIndustryId, businessName, tagline };
+    setWebsiteBrief(brief);
+    try {
+      localStorage.setItem(WEBSITE_BRIEF_KEY, JSON.stringify(brief));
+      localStorage.setItem(ACTIVE_KEY, nextIndustryId);
+    } catch {
+      /* ignore */
+    }
+    setIndustryIdState(nextIndustryId);
   }, []);
 
   const setIndustryId = useCallback((id: string | null) => {
@@ -219,6 +239,7 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
     customization,
     updateCustomization,
     resetCustomization,
+    createWebsite,
   };
 
   return <IndustryContext.Provider value={value}>{children}</IndustryContext.Provider>;

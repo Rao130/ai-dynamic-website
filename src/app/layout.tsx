@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/chrome/WhatsAppButton";
 import { Chatbot } from "@/components/chrome/Chatbot";
 import { CursorGlow } from "@/components/chrome/CursorGlow";
+import { ScrollProgress } from "@/components/chrome/ScrollProgress";
 import { SITE_URL, AGENCY_NAME } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen antialiased">
         <IndustryProvider>
           <CursorGlow />
+          <ScrollProgress />
           <Header />
           <main>{children}</main>
           <Footer />
