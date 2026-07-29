@@ -63,3 +63,15 @@ export function getIndustryCategories(): string[] {
  * its real JSON file is registered above is the intended workflow.
  */
 export const COMING_SOON_INDUSTRIES: { id: string; label: string; category: string }[] = [];
+
+/** Fully live showcase demos with their own custom experience outside the data-driven template. */
+export const SHOWCASE_DEMOS = [
+  {
+    id: "carpenter-3d",
+    label: "Timber & Form",
+    category: "Construction & Design",
+    logoInitial: "3D",
+    href: "/carpenter-3d",
+    description: "Interactive 3D Carpenter Demo",
+  },
+];

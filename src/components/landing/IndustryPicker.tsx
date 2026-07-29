@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Heart, Search, Sparkles, Clock, LayoutGrid } from "lucide-react";
 import * as Icons from "lucide-react";
 import { Container, Section, SectionHeading } from "@/components/ui/Layout";
 import { useAllIndustries, useIndustry } from "@/context/IndustryContext";
-import { COMING_SOON_INDUSTRIES } from "@/data/industries/registry";
+import { COMING_SOON_INDUSTRIES, SHOWCASE_DEMOS } from "@/data/industries/registry";
 import { cn } from "@/lib/utils";
 
 function CategoryIcon({ name, className }: { name: string; className?: string }) {
@@ -58,6 +59,16 @@ export function IndustryPicker() {
       (i) =>
         (activeCategory === "All" || i.category === activeCategory) &&
         (!q || i.label.toLowerCase().includes(q))
+    );
+  }, [query, activeCategory]);
+
+  const showcaseFiltered = useMemo(() => {
+    if (activeCategory === "Favorites" || activeCategory === "Recent") return [];
+    const q = query.toLowerCase();
+    return SHOWCASE_DEMOS.filter(
+      (demo) =>
+        (activeCategory === "All" || demo.category === activeCategory) &&
+        (!q || demo.label.toLowerCase().includes(q) || demo.description.toLowerCase().includes(q))
     );
   }, [query, activeCategory]);
 
@@ -169,6 +180,22 @@ export function IndustryPicker() {
             );
           })}
 
+          {showcaseFiltered.map((demo) => (
+            <Link
+              key={demo.id}
+              href={demo.href}
+              className="group relative overflow-hidden rounded-2xl border border-amber-300/40 bg-[linear-gradient(145deg,#2c160b,#100907)] p-5 text-left shadow-[0_12px_30px_rgba(120,53,15,0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-amber-200 hover:shadow-[0_18px_42px_rgba(245,158,11,0.3)]"
+            >
+              <span className="absolute right-3 top-3 rounded-full bg-amber-300/15 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-amber-200">Live 3D</span>
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-amber-200/20 bg-amber-300/10 font-heading text-sm font-bold text-amber-100 transition-transform duration-500 group-hover:rotate-[360deg]">
+                {demo.logoInitial}
+              </div>
+              <p className="font-heading text-sm font-bold text-amber-50">{demo.label}</p>
+              <p className="mt-1 text-xs text-amber-100/50">{demo.description}</p>
+              <span className="mt-4 inline-block text-[10px] font-bold uppercase tracking-wide text-amber-300">Open experience →</span>
+            </Link>
+          ))}
+
           {comingSoonFiltered.map((industry) => (
             <div
               key={industry.id}
@@ -187,7 +214,7 @@ export function IndustryPicker() {
           ))}
         </div>
 
-        {filtered.length === 0 && comingSoonFiltered.length === 0 && (
+        {filtered.length === 0 && showcaseFiltered.length === 0 && comingSoonFiltered.length === 0 && (
           <p className="py-16 text-center text-white/40">No industries match your search.</p>
         )}
       </Container>

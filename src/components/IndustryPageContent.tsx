@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Website3DEnvironment } from "@/components/chrome/Website3DEnvironment";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
@@ -27,20 +31,20 @@ export function IndustryPageContent({ industry }: { industry: IndustryContent })
 
   return (
     <>
-      {sections.map((section, index) => (
-        <motion.div
-          key={section.key}
-          initial={{ opacity: 0, y: 30, scale: 0.985 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.7, delay: index === 0 ? 0 : 0.04, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {section}
-        </motion.div>
-      ))}
+      <Website3DEnvironment />
+      <div className="relative z-10">
+        {sections.map((section, index) => (
+          <motion.div
+            key={section.key}
+            initial={{ opacity: 0, y: 30, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.7, delay: index === 0 ? 0 : 0.04, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {section}
+          </motion.div>
+        ))}
+      </div>
     </>
   );
 }
-"use client";
-
-import { motion } from "framer-motion";

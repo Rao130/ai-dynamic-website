@@ -36,6 +36,8 @@ export type WebsiteCustomization = {
   shape: "soft" | "round" | "sharp";
   visualStyle: "clean" | "glass" | "aurora";
   motion: "calm" | "dynamic" | "cinematic";
+  threeD: "off" | "simple" | "heavy" | "immersive";
+  threeDStyle: "auto" | "orbit" | "prism" | "particles";
 };
 
 const IndustryContext = createContext<IndustryContextValue | null>(null);
@@ -51,6 +53,8 @@ const DEFAULT_CUSTOMIZATION: WebsiteCustomization = {
   shape: "soft",
   visualStyle: "clean",
   motion: "calm",
+  threeD: "simple",
+  threeDStyle: "auto",
 };
 
 type WebsiteBrief = { industryId: string; businessName: string; tagline: string } | null;
@@ -76,6 +80,7 @@ function applyTheme(industry: IndustryContent | null, customization: WebsiteCust
     root.removeAttribute("data-mood");
     root.removeAttribute("data-visual-style");
     root.removeAttribute("data-motion");
+    root.removeAttribute("data-3d");
     [
       "--brand-primary",
       "--brand-secondary",
@@ -108,6 +113,7 @@ function applyTheme(industry: IndustryContent | null, customization: WebsiteCust
   root.setAttribute("data-mood", t.mood);
   root.setAttribute("data-visual-style", customization.visualStyle);
   root.setAttribute("data-motion", customization.motion);
+  root.setAttribute("data-3d", customization.threeD);
 }
 
 export function IndustryProvider({ children }: { children: ReactNode }) {

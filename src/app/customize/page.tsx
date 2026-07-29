@@ -11,6 +11,8 @@ const OPTIONS: { key: keyof WebsiteCustomization; label: string; description: st
   { key: "shape", label: "Shape language", description: "Control how friendly or editorial the interface feels.", values: [{ id: "soft", label: "Soft" }, { id: "round", label: "Round" }, { id: "sharp", label: "Sharp" }] },
   { key: "visualStyle", label: "Visual treatment", description: "Choose a clean system, glass layers, or an aurora atmosphere.", values: [{ id: "clean", label: "Clean" }, { id: "glass", label: "Glass" }, { id: "aurora", label: "Aurora" }] },
   { key: "motion", label: "Motion direction", description: "From understated movement to a cinematic animated hero.", values: [{ id: "calm", label: "Calm" }, { id: "dynamic", label: "Dynamic" }, { id: "cinematic", label: "Cinematic" }] },
+  { key: "threeD", label: "3D graphics", description: "Add a 3D visual world across the full website. Immersive mode is the highest-impact showcase experience.", values: [{ id: "off", label: "Off" }, { id: "simple", label: "Simple 3D" }, { id: "heavy", label: "Heavy 3D" }, { id: "immersive", label: "Immersive 3D" }] },
+  { key: "threeDStyle", label: "3D animation style", description: "Use an industry-aware scene, or select a universal visual world for every section.", values: [{ id: "auto", label: "Industry Scene" }, { id: "orbit", label: "Orbit" }, { id: "prism", label: "Prism" }, { id: "particles", label: "Particle Field" }] },
 ];
 
 export default function CustomizePage() {
