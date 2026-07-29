@@ -7,6 +7,7 @@ import { Container, Section } from "@/components/ui/Layout";
 import { AnimatedCounter } from "@/components/chrome/AnimatedCounter";
 import { themedImage } from "@/lib/utils";
 import type { IndustryContent } from "@/data/types";
+import { useIndustry } from "@/context/IndustryContext";
 
 function Icon({ name, className }: { name: string; className?: string }) {
   const IconComponent = (Icons as unknown as Record<string, Icons.LucideIcon>)[name] ?? Icons.Sparkles;
@@ -14,6 +15,7 @@ function Icon({ name, className }: { name: string; className?: string }) {
 }
 
 export function About({ industry }: { industry: IndustryContent }) {
+  const { customAssets } = useIndustry();
   return (
     <Section id="about">
       <Container className="grid items-center gap-16 lg:grid-cols-2">
@@ -26,11 +28,12 @@ export function About({ industry }: { industry: IndustryContent }) {
         >
           <div className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-xl">
             <Image
-              src={themedImage(industry.aboutImageQuery, 900, 720)}
+              src={customAssets?.aboutImage ?? themedImage(industry.aboutImageQuery, 900, 720)}
               alt={industry.aboutTitle}
               fill
               sizes="(max-width: 1024px) 90vw, 45vw"
               className="object-cover"
+              unoptimized={Boolean(customAssets?.aboutImage)}
             />
           </div>
         </motion.div>

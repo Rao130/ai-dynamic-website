@@ -3,22 +3,41 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Building2, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, ImagePlus, Sparkles, Wand2 } from "lucide-react";
 import { Container } from "@/components/ui/Layout";
-import { useAllIndustries, useIndustry } from "@/context/IndustryContext";
+import { useAllIndustries, useIndustry, type WebsiteCustomization } from "@/context/IndustryContext";
+
+const motionOptions: { id: WebsiteCustomization["motion"]; label: string }[] = [{ id: "calm", label: "Calm" }, { id: "dynamic", label: "Dynamic" }, { id: "cinematic", label: "Cinematic" }];
+const threeDOptions: { id: WebsiteCustomization["threeD"]; label: string }[] = [{ id: "off", label: "Clean / No 3D" }, { id: "simple", label: "Simple 3D" }, { id: "heavy", label: "Heavy 3D" }, { id: "immersive", label: "Immersive 3D" }];
+
+function readImage(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    if (file.size > 2_500_000) return reject(new Error("Please choose an image under 2.5 MB."));
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
 export default function CreateWebsitePage() {
   const router = useRouter();
   const industries = useAllIndustries();
-  const { createWebsite } = useIndustry();
+  const { createWebsite, setCustomAssets, updateCustomization, customization } = useIndustry();
   const [industryId, setIndustryId] = useState(industries[0]?.id ?? "");
   const [businessName, setBusinessName] = useState("");
   const [tagline, setTagline] = useState("");
+  const [canvaUrl, setCanvaUrl] = useState("");
+  const [heroImage, setHeroImage] = useState("");
+  const [aboutImage, setAboutImage] = useState("");
+  const [galleryImages, setGalleryImages] = useState<string[]>([]);
+  const [uploadError, setUploadError] = useState("");
   const selected = industries.find((item) => item.id === industryId);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!selected || !businessName.trim()) return;
+    setCustomAssets({ industryId: selected.id, heroImage: heroImage || undefined, aboutImage: aboutImage || undefined, galleryImages: galleryImages.length ? galleryImages : undefined, canvaUrl: canvaUrl.trim() || undefined });
     createWebsite(selected.id, businessName.trim(), tagline.trim());
     router.push(`/?industry=${selected.id}`);
   };
@@ -40,6 +59,24 @@ export default function CreateWebsitePage() {
             </select>
             <label className="mt-5 block text-sm font-bold text-ink">Tagline <span className="font-normal text-ink-muted">(optional)</span></label>
             <input value={tagline} onChange={(event) => setTagline(event.target.value)} placeholder="e.g. Freshly made for your everyday moments." className="mt-2 w-full rounded-brand border border-ink/10 bg-surface-muted px-4 py-3 text-ink outline-none focus:ring-2 focus:ring-brand-primary" />
+            <div className="mt-8 border-t border-ink/10 pt-7">
+              <div className="flex items-center gap-2"><ImagePlus className="h-5 w-5 text-brand-primary" /><h2 className="font-heading text-xl font-bold text-ink">Add your visuals</h2></div>
+              <p className="mt-1 text-sm text-ink-muted">Upload original images (max 2.5 MB each) to replace the template hero, about, and gallery visuals.</p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <label className="cursor-pointer rounded-brand border border-dashed border-ink/20 bg-surface-muted/50 p-4 text-sm font-semibold text-ink hover:border-brand-primary">Hero image<input type="file" accept="image/*" className="sr-only" onChange={async (event) => { const file = event.target.files?.[0]; if (!file) return; try { setHeroImage(await readImage(file)); setUploadError(""); } catch (error) { setUploadError(error instanceof Error ? error.message : "Image upload failed."); } }} /><span className="mt-1 block text-xs font-normal text-ink-muted">{heroImage ? "Added ✓" : "Choose image"}</span></label>
+                <label className="cursor-pointer rounded-brand border border-dashed border-ink/20 bg-surface-muted/50 p-4 text-sm font-semibold text-ink hover:border-brand-primary">About image<input type="file" accept="image/*" className="sr-only" onChange={async (event) => { const file = event.target.files?.[0]; if (!file) return; try { setAboutImage(await readImage(file)); setUploadError(""); } catch (error) { setUploadError(error instanceof Error ? error.message : "Image upload failed."); } }} /><span className="mt-1 block text-xs font-normal text-ink-muted">{aboutImage ? "Added ✓" : "Choose image"}</span></label>
+              </div>
+              <label className="mt-3 block cursor-pointer rounded-brand border border-dashed border-ink/20 bg-surface-muted/50 p-4 text-sm font-semibold text-ink hover:border-brand-primary">Gallery images (up to 4)<input type="file" accept="image/*" multiple className="sr-only" onChange={async (event) => { try { const files = Array.from(event.target.files ?? []).slice(0, 4); setGalleryImages(await Promise.all(files.map(readImage))); setUploadError(""); } catch (error) { setUploadError(error instanceof Error ? error.message : "Image upload failed."); } }} /><span className="mt-1 block text-xs font-normal text-ink-muted">{galleryImages.length ? `${galleryImages.length} added ✓` : "Choose images"}</span></label>
+              {uploadError && <p className="mt-2 text-xs font-semibold text-red-500">{uploadError}</p>}
+              <label className="mt-4 block text-sm font-bold text-ink">Canva public design link <span className="font-normal text-ink-muted">(optional)</span></label>
+              <input type="url" value={canvaUrl} onChange={(event) => setCanvaUrl(event.target.value)} placeholder="Paste a public Canva share or embed link" className="mt-2 w-full rounded-brand border border-ink/10 bg-surface-muted px-4 py-3 text-ink outline-none focus:ring-2 focus:ring-brand-primary" />
+            </div>
+            <div className="mt-8 border-t border-ink/10 pt-7">
+              <div className="flex items-center gap-2"><Wand2 className="h-5 w-5 text-brand-primary" /><h2 className="font-heading text-xl font-bold text-ink">Motion & 3D direction</h2></div>
+              <p className="mt-1 text-sm text-ink-muted">These choices immediately shape your personalized live demo.</p>
+              <p className="mt-4 text-sm font-bold text-ink">Animation motion</p><div className="mt-2 flex flex-wrap gap-2">{motionOptions.map((option) => <button type="button" key={option.id} onClick={() => updateCustomization({ motion: option.id })} className={`rounded-full px-4 py-2 text-sm font-bold ${customization.motion === option.id ? "bg-brand-primary text-white" : "bg-surface-muted text-ink"}`}>{option.label}</button>)}</div>
+              <p className="mt-4 text-sm font-bold text-ink">3D graphics</p><div className="mt-2 flex flex-wrap gap-2">{threeDOptions.map((option) => <button type="button" key={option.id} onClick={() => updateCustomization({ threeD: option.id })} className={`rounded-full px-4 py-2 text-sm font-bold ${customization.threeD === option.id ? "bg-brand-primary text-white" : "bg-surface-muted text-ink"}`}>{option.label}</button>)}</div>
+            </div>
             <button type="submit" className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-brand bg-brand-gradient px-6 py-4 font-bold text-white shadow-glow-primary transition-transform hover:-translate-y-0.5">Create my live demo <ArrowRight className="h-4 w-4" /></button>
           </form>
           <aside className="overflow-hidden rounded-[2rem] bg-brand-gradient p-8 text-white shadow-2xl">

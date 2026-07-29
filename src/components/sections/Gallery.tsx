@@ -5,8 +5,10 @@ import Image from "next/image";
 import { Container, Section, SectionHeading } from "@/components/ui/Layout";
 import { themedImage } from "@/lib/utils";
 import type { IndustryContent } from "@/data/types";
+import { useIndustry } from "@/context/IndustryContext";
 
 export function Gallery({ industry }: { industry: IndustryContent }) {
+  const { customAssets } = useIndustry();
   return (
     <Section id="gallery">
       <Container>
@@ -24,11 +26,12 @@ export function Gallery({ industry }: { industry: IndustryContent }) {
             >
               <div className="group relative aspect-square overflow-hidden rounded-2xl">
                 <Image
-                  src={themedImage(item.query, 700, 700)}
+                  src={customAssets?.galleryImages?.[idx] ?? themedImage(item.query, 700, 700)}
                   alt={item.caption}
                   fill
                   sizes="(max-width: 640px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  unoptimized={Boolean(customAssets?.galleryImages?.[idx])}
                 />
                 <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-black/0 to-black/0 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <p className="text-sm font-semibold text-white">{item.caption}</p>

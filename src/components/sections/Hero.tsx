@@ -8,8 +8,10 @@ import { Button } from "@/components/ui/Button";
 import { TypingText } from "@/components/chrome/TypingText";
 import { themedImage } from "@/lib/utils";
 import type { IndustryContent } from "@/data/types";
+import { useIndustry } from "@/context/IndustryContext";
 
 export function Hero({ industry }: { industry: IndustryContent }) {
+  const { customAssets } = useIndustry();
   const [before, highlight, after] = splitOnHighlight(industry.heroTitle, industry.heroHighlight);
 
   return (
@@ -73,6 +75,16 @@ export function Hero({ industry }: { industry: IndustryContent }) {
               <Play className="h-4 w-4" />
               {industry.heroCtaSecondary}
             </Button>
+            {customAssets?.canvaUrl && (
+              <a
+                href={customAssets.canvaUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center rounded-brand border border-brand-primary/40 px-5 py-3 text-sm font-semibold text-ink transition hover:bg-brand-primary/10"
+              >
+                View Canva Design
+              </a>
+            )}
           </motion.div>
 
           <motion.p
@@ -93,12 +105,13 @@ export function Hero({ industry }: { industry: IndustryContent }) {
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl">
             <Image
-              src={themedImage(industry.heroImageQuery, 900, 1100)}
+              src={customAssets?.heroImage ?? themedImage(industry.heroImageQuery, 900, 1100)}
               alt={industry.companyName}
               fill
               priority
               sizes="(max-width: 1024px) 90vw, 45vw"
               className="cinematic-image object-cover transition-transform duration-1000"
+              unoptimized={Boolean(customAssets?.heroImage)}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           </div>

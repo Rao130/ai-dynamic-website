@@ -29,6 +29,8 @@ interface IndustryContextValue {
   updateCustomization: (updates: Partial<WebsiteCustomization>) => void;
   resetCustomization: () => void;
   createWebsite: (industryId: string, businessName: string, tagline: string) => void;
+  customAssets: CustomAssets | null;
+  setCustomAssets: (assets: CustomAssets | null) => void;
 }
 
 export type WebsiteCustomization = {
@@ -40,6 +42,14 @@ export type WebsiteCustomization = {
   threeDStyle: "auto" | "orbit" | "prism" | "particles";
 };
 
+export type CustomAssets = {
+  industryId: string;
+  heroImage?: string;
+  aboutImage?: string;
+  galleryImages?: string[];
+  canvaUrl?: string;
+};
+
 const IndustryContext = createContext<IndustryContextValue | null>(null);
 
 const FAVORITES_KEY = "shapeshift.favorites";
@@ -47,6 +57,7 @@ const RECENTS_KEY = "shapeshift.recents";
 const ACTIVE_KEY = "shapeshift.activeIndustry";
 const CUSTOMIZATION_KEY = "shapeshift.customization";
 const WEBSITE_BRIEF_KEY = "shapeshift.websiteBrief";
+const CUSTOM_ASSETS_KEY = "shapeshift.customAssets";
 const MAX_RECENTS = 5;
 const DEFAULT_CUSTOMIZATION: WebsiteCustomization = {
   colorMode: "original",
@@ -123,6 +134,7 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [customization, setCustomization] = useState<WebsiteCustomization>(DEFAULT_CUSTOMIZATION);
   const [websiteBrief, setWebsiteBrief] = useState<WebsiteBrief>(null);
+  const [customAssets, setCustomAssetsState] = useState<CustomAssets | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   // Hydrate persisted state from localStorage on mount (client only).
@@ -140,6 +152,8 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
       if (storedCustomization) setCustomization({ ...DEFAULT_CUSTOMIZATION, ...JSON.parse(storedCustomization) });
       const storedBrief = localStorage.getItem(WEBSITE_BRIEF_KEY);
       if (storedBrief) setWebsiteBrief(JSON.parse(storedBrief));
+      const storedAssets = localStorage.getItem(CUSTOM_ASSETS_KEY);
+      if (storedAssets) setCustomAssetsState(JSON.parse(storedAssets));
     } catch {
       // localStorage unavailable (e.g. privacy mode) — fail silently, app still works
     } finally {
@@ -190,6 +204,16 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
     setIndustryIdState(nextIndustryId);
+  }, []);
+
+  const setCustomAssets = useCallback((assets: CustomAssets | null) => {
+    setCustomAssetsState(assets);
+    try {
+      if (assets) localStorage.setItem(CUSTOM_ASSETS_KEY, JSON.stringify(assets));
+      else localStorage.removeItem(CUSTOM_ASSETS_KEY);
+    } catch {
+      /* Uploaded images may exceed browser storage limits; the current page still previews them. */
+    }
   }, []);
 
   const setIndustryId = useCallback((id: string | null) => {
@@ -246,6 +270,8 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
     updateCustomization,
     resetCustomization,
     createWebsite,
+    customAssets: customAssets?.industryId === industryId ? customAssets : null,
+    setCustomAssets,
   };
 
   return <IndustryContext.Provider value={value}>{children}</IndustryContext.Provider>;
