@@ -10,14 +10,17 @@
  */
 
 /** @type {import('next').NextConfig} */
+const isProduction = process.env.NODE_ENV === "production";
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval';
+  script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"};
   style-src 'self' 'unsafe-inline';
   img-src 'self' data: blob: https://picsum.photos https://fastly.picsum.photos https://loremflickr.com;
   font-src 'self' data:;
   connect-src 'self' https://api.anthropic.com;
   frame-src 'self' https://www.google.com;
+  worker-src 'self' blob:;
+  manifest-src 'self';
   object-src 'none';
   base-uri 'self';
   form-action 'self';
@@ -32,6 +35,9 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-site" },
+  { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(self)",

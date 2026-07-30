@@ -9,6 +9,7 @@ import { TypingText } from "@/components/chrome/TypingText";
 import { themedImage } from "@/lib/utils";
 import type { IndustryContent } from "@/data/types";
 import { useIndustry } from "@/context/IndustryContext";
+import { isSafeCanvaUrl } from "@/lib/security";
 
 export function Hero({ industry }: { industry: IndustryContent }) {
   const { customAssets } = useIndustry();
@@ -75,7 +76,7 @@ export function Hero({ industry }: { industry: IndustryContent }) {
               <Play className="h-4 w-4" />
               {industry.heroCtaSecondary}
             </Button>
-            {customAssets?.canvaUrl && (
+            {customAssets?.canvaUrl && isSafeCanvaUrl(customAssets.canvaUrl) && (
               <a
                 href={customAssets.canvaUrl}
                 target="_blank"

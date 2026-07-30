@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Building2, ImagePlus, Sparkles, Wand2 } from "lucide-react";
 import { Container } from "@/components/ui/Layout";
 import { useAllIndustries, useIndustry, type WebsiteCustomization } from "@/context/IndustryContext";
+import { isSafeCanvaUrl } from "@/lib/security";
 
 const motionOptions: { id: WebsiteCustomization["motion"]; label: string }[] = [{ id: "calm", label: "Calm" }, { id: "dynamic", label: "Dynamic" }, { id: "cinematic", label: "Cinematic" }];
 const threeDOptions: { id: WebsiteCustomization["threeD"]; label: string }[] = [{ id: "off", label: "Clean / No 3D" }, { id: "simple", label: "Simple 3D" }, { id: "heavy", label: "Heavy 3D" }, { id: "immersive", label: "Immersive 3D" }];
@@ -13,6 +14,9 @@ const threeDOptions: { id: WebsiteCustomization["threeD"]; label: string }[] = [
 function readImage(file: File) {
   return new Promise<string>((resolve, reject) => {
     if (file.size > 2_500_000) return reject(new Error("Please choose an image under 2.5 MB."));
+    if (!new Set(["image/avif", "image/jpeg", "image/png", "image/webp"]).has(file.type)) {
+      return reject(new Error("Please use a PNG, JPG, WebP, or AVIF image."));
+    }
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
     reader.onerror = reject;
@@ -37,6 +41,10 @@ export default function CreateWebsitePage() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!selected || !businessName.trim()) return;
+    if (canvaUrl.trim() && !isSafeCanvaUrl(canvaUrl.trim())) {
+      setUploadError("Please use a public https://www.canva.com design link.");
+      return;
+    }
     setCustomAssets({ industryId: selected.id, heroImage: heroImage || undefined, aboutImage: aboutImage || undefined, galleryImages: galleryImages.length ? galleryImages : undefined, canvaUrl: canvaUrl.trim() || undefined });
     createWebsite(selected.id, businessName.trim(), tagline.trim());
     router.push(`/?industry=${selected.id}`);

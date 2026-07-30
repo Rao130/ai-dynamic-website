@@ -20,6 +20,18 @@ export function middleware(request: NextRequest) {
     if (!contentType.includes("application/json")) {
       return NextResponse.json({ error: "Unsupported content type." }, { status: 415 });
     }
+
+    const contentLength = Number(request.headers.get("content-length") ?? "0");
+    if (Number.isFinite(contentLength) && contentLength > 16_384) {
+      return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
+    }
+
+    // Browser requests to these public JSON endpoints must originate from this site.
+    // Requests without an Origin header (e.g. a server-to-server integration) remain valid.
+    const origin = request.headers.get("origin");
+    if (origin && origin !== request.nextUrl.origin) {
+      return NextResponse.json({ error: "Cross-site requests are not allowed." }, { status: 403 });
+    }
   }
 
   const response = NextResponse.next();

@@ -15,6 +15,7 @@ import {
   INDUSTRY_REGISTRY,
   getIndustryById,
 } from "@/data/industries/registry";
+import { isSafeCanvaUrl, isSafeImageDataUrl } from "@/lib/security";
 
 interface IndustryContextValue {
   /** Currently active industry's full content, or null = agency landing page */
@@ -207,9 +208,18 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setCustomAssets = useCallback((assets: CustomAssets | null) => {
-    setCustomAssetsState(assets);
+    const safeAssets = assets
+      ? {
+          industryId: assets.industryId,
+          heroImage: assets.heroImage && isSafeImageDataUrl(assets.heroImage) ? assets.heroImage : undefined,
+          aboutImage: assets.aboutImage && isSafeImageDataUrl(assets.aboutImage) ? assets.aboutImage : undefined,
+          galleryImages: assets.galleryImages?.filter(isSafeImageDataUrl).slice(0, 4),
+          canvaUrl: assets.canvaUrl && isSafeCanvaUrl(assets.canvaUrl) ? assets.canvaUrl : undefined,
+        }
+      : null;
+    setCustomAssetsState(safeAssets);
     try {
-      if (assets) localStorage.setItem(CUSTOM_ASSETS_KEY, JSON.stringify(assets));
+      if (safeAssets) localStorage.setItem(CUSTOM_ASSETS_KEY, JSON.stringify(safeAssets));
       else localStorage.removeItem(CUSTOM_ASSETS_KEY);
     } catch {
       /* Uploaded images may exceed browser storage limits; the current page still previews them. */

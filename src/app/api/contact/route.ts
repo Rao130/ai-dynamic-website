@@ -29,7 +29,11 @@ export async function POST(request: NextRequest) {
 
   let body: unknown;
   try {
-    body = await request.json();
+    const text = await request.text();
+    if (new TextEncoder().encode(text).byteLength > 16_384) {
+      return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
+    }
+    body = JSON.parse(text);
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
@@ -37,7 +41,7 @@ export async function POST(request: NextRequest) {
   const parsed = contactFormSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Please check the form and try again.", issues: parsed.error.flatten() },
+      { error: "Please check the form and try again." },
       { status: 422 }
     );
   }
@@ -72,5 +76,9 @@ export async function POST(request: NextRequest) {
  * Kept as a no-op + log here since this demo has no mail provider configured.
  */
 async function sendNotification(submission: Record<string, unknown>) {
-  console.log("[contact] New submission:", submission);
+  // Do not log contact name, email, phone, or message: logs often have broad access/retention.
+  console.info("[contact] Accepted submission", {
+    industry: submission.industry,
+    submittedAt: submission.submittedAt,
+  });
 }
