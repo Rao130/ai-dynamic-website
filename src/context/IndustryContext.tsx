@@ -32,6 +32,9 @@ interface IndustryContextValue {
   createWebsite: (industryId: string, businessName: string, tagline: string) => void;
   customAssets: CustomAssets | null;
   setCustomAssets: (assets: CustomAssets | null) => void;
+  projects: WebsiteProject[];
+  removeProject: (id: string) => void;
+  updateProject: (id: string, updates: Partial<Omit<WebsiteProject, "id" | "createdAt" | "industryId">>) => void;
 }
 
 export type WebsiteCustomization = {
@@ -51,6 +54,15 @@ export type CustomAssets = {
   canvaUrl?: string;
 };
 
+export type WebsiteProject = {
+  id: string;
+  industryId: string;
+  businessName: string;
+  tagline: string;
+  createdAt: string;
+  status: "draft" | "ready";
+};
+
 const IndustryContext = createContext<IndustryContextValue | null>(null);
 
 const FAVORITES_KEY = "shapeshift.favorites";
@@ -59,6 +71,7 @@ const ACTIVE_KEY = "shapeshift.activeIndustry";
 const CUSTOMIZATION_KEY = "shapeshift.customization";
 const WEBSITE_BRIEF_KEY = "shapeshift.websiteBrief";
 const CUSTOM_ASSETS_KEY = "shapeshift.customAssets";
+const PROJECTS_KEY = "shapeshift.projects";
 const MAX_RECENTS = 5;
 const DEFAULT_CUSTOMIZATION: WebsiteCustomization = {
   colorMode: "original",
@@ -136,6 +149,7 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
   const [customization, setCustomization] = useState<WebsiteCustomization>(DEFAULT_CUSTOMIZATION);
   const [websiteBrief, setWebsiteBrief] = useState<WebsiteBrief>(null);
   const [customAssets, setCustomAssetsState] = useState<CustomAssets | null>(null);
+  const [projects, setProjects] = useState<WebsiteProject[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
   // Hydrate persisted state from localStorage on mount (client only).
@@ -155,6 +169,8 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
       if (storedBrief) setWebsiteBrief(JSON.parse(storedBrief));
       const storedAssets = localStorage.getItem(CUSTOM_ASSETS_KEY);
       if (storedAssets) setCustomAssetsState(JSON.parse(storedAssets));
+      const storedProjects = localStorage.getItem(PROJECTS_KEY);
+      if (storedProjects) setProjects(JSON.parse(storedProjects));
     } catch {
       // localStorage unavailable (e.g. privacy mode) — fail silently, app still works
     } finally {
@@ -205,6 +221,37 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
     setIndustryIdState(nextIndustryId);
+    setProjects((current) => {
+      const existing = current.find((project) => project.industryId === nextIndustryId && project.businessName === businessName);
+      if (existing) return current;
+      const project: WebsiteProject = {
+        id: crypto.randomUUID(),
+        industryId: nextIndustryId,
+        businessName,
+        tagline,
+        createdAt: new Date().toISOString(),
+        status: "draft",
+      };
+      const next = [project, ...current].slice(0, 20);
+      try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
+  const removeProject = useCallback((id: string) => {
+    setProjects((current) => {
+      const next = current.filter((project) => project.id !== id);
+      try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
+  const updateProject = useCallback((id: string, updates: Partial<Omit<WebsiteProject, "id" | "createdAt" | "industryId">>) => {
+    setProjects((current) => {
+      const next = current.map((project) => project.id === id ? { ...project, ...updates } : project);
+      try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
   }, []);
 
   const setCustomAssets = useCallback((assets: CustomAssets | null) => {
@@ -282,6 +329,9 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
     createWebsite,
     customAssets: customAssets?.industryId === industryId ? customAssets : null,
     setCustomAssets,
+    projects,
+    removeProject,
+    updateProject,
   };
 
   return <IndustryContext.Provider value={value}>{children}</IndustryContext.Provider>;

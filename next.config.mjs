@@ -15,7 +15,7 @@ const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"};
   style-src 'self' 'unsafe-inline';
-  img-src 'self' data: blob: https://picsum.photos https://fastly.picsum.photos https://loremflickr.com;
+  img-src 'self' data: blob: https://images.unsplash.com;
   font-src 'self' data:;
   connect-src 'self' https://api.anthropic.com;
   frame-src 'self' https://www.google.com;
@@ -55,9 +55,7 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
-      { protocol: "https", hostname: "picsum.photos" },
-      { protocol: "https", hostname: "fastly.picsum.photos" },
-      { protocol: "https", hostname: "loremflickr.com" },
+      { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
   async headers() {

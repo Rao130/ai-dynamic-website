@@ -91,9 +91,12 @@ export function AgencyHero() {
             Create Your Website
           </Link>
         </motion.div>
-        <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3.5} className="mt-5">
+        <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3.5} className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3">
           <Link href="/carpenter-3d" className="text-sm font-bold text-brand-primary underline decoration-brand-primary/30 underline-offset-4 transition hover:decoration-brand-primary">
             View the new interactive 3D Carpenter concept →
+          </Link>
+          <Link href="/auth" className="text-sm font-bold text-ink-muted underline decoration-ink/20 underline-offset-4 transition hover:text-brand-primary">
+            Login to manage your websites
           </Link>
         </motion.div>
 

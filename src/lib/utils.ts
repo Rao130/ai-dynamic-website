@@ -15,48 +15,41 @@ export function cn(...inputs: ClassValue[]) {
  * the app only ever calls this one function, so that's a one-line change.
  */
 export function themedImage(query: string, width = 1600, height = 1000) {
-  const tags = getIndustryImageTags(query);
-  const lock = hashString(`${query}-${width}-${height}`);
-  return `https://loremflickr.com/${width}/${height}/${tags}?lock=${lock}`;
+  const photoId = getIndustryPhotoId(query);
+  return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&h=${height}&q=85`;
 }
 
-/** Maps content keywords to photo tags so every demo receives relevant imagery. */
-function getIndustryImageTags(query: string) {
+/** Maps content keywords to curated, stable images for each industry. */
+function getIndustryPhotoId(query: string) {
   const q = query.toLowerCase();
-  const matches: [string, string[]][] = [
-    ["school|student|classroom|learning|college|coaching|mentor|music", ["education", "classroom", "students"]],
-    ["restaurant|food|dining|chef|bakery|pastry", ["restaurant", "food", "chef"]],
-    ["gym|fitness|yoga|workout", ["fitness", "gym", "workout"]],
-    ["dentist|dental", ["dentist", "dental", "clinic"]],
-    ["vet|pet|animal", ["veterinary", "pet", "dog"]],
-    ["law|legal", ["lawyer", "legal", "office"]],
-    ["realestate|property|home", ["realestate", "house", "interior"]],
-    ["salon|spa|beauty", ["salon", "spa", "beauty"]],
-    ["hotel|resort", ["hotel", "lobby", "travel"]],
-    ["travel|journey|flight", ["travel", "landscape", "vacation"]],
-    ["construction|build|architect|interior", ["architecture", "construction", "design"]],
-    ["photograph|camera|portfolio", ["photography", "camera", "creative"]],
-    ["fashion|jewelry", ["fashion", "jewelry", "luxury"]],
-    ["car|motor", ["car", "automobile", "showroom"]],
-    ["electronic|tech|cyber|software|startup", ["technology", "computer", "digital"]],
-    ["furniture", ["furniture", "interior", "home"]],
-    ["finance|insurance|investment", ["finance", "business", "office"]],
-    ["logistics|delivery|warehouse", ["logistics", "warehouse", "delivery"]],
-    ["ecommerce|commerce|retail", ["shopping", "retail", "store"]],
-    ["event|wedding", ["event", "wedding", "celebration"]],
-    ["ngo|community", ["community", "volunteer", "people"]],
+  const matches: [string, string][] = [
+    ["school|student|classroom|learning|college|coaching", "photo-1509062522246-3755977927d7"],
+    ["music", "photo-1520523839897-bd0b52f945a0"],
+    ["restaurant|food|dining|chef", "photo-1515003197210-e0cd71810b5f"],
+    ["bakery|pastry", "photo-1509440159596-0249088772ff"],
+    ["gym|fitness|yoga|workout", "photo-1534438327276-14e5300c3a48"],
+    ["dentist|dental", "photo-1606811971618-4486d14f3f99"],
+    ["vet|pet|animal", "photo-1548199973-03cce0bbc87b"],
+    ["law|legal", "photo-1589829545856-d10d557cf95f"],
+    ["realestate|property|home", "photo-1600585154340-be6161a56a0c"],
+    ["salon|spa|beauty", "photo-1560066984-138dadb4c035"],
+    ["hotel|resort", "photo-1566073771259-6a8506099945"],
+    ["travel|journey|flight", "photo-1488646953014-85cb44e25828"],
+    ["construction|build", "photo-1503387762-592deb58ef4e"],
+    ["architect", "photo-1497366811353-6870744d04b2"],
+    ["interior|furniture", "photo-1618221195710-dd6b41faaea6"],
+    ["photograph|camera|portfolio", "photo-1452780212940-6f5c0d14d848"],
+    ["fashion", "photo-1445205170230-053b83016050"],
+    ["jewelry", "photo-1515562141207-7a88fb7ce338"],
+    ["car|motor", "photo-1503376780353-7e6692767b70"],
+    ["electronic|tech|cyber|software|startup", "photo-1498049794561-7780e7231661"],
+    ["finance|insurance|investment", "photo-1551836022-d5d88e9218df"],
+    ["logistics|delivery|warehouse", "photo-1586528116311-ad8dd3c8310d"],
+    ["ecommerce|commerce|retail", "photo-1556742049-0cfed4f6a45d"],
+    ["event|wedding", "photo-1519167758481-83f550bb49b3"],
+    ["ngo|community", "photo-1488521787991-ed7bbaae773c"],
   ];
-  const found = matches.find(([pattern]) => new RegExp(pattern).test(q));
-  return (found?.[1] ?? ["business", "creative", "workspace"]).join(",");
-}
-
-function hashString(value: string) {
-  let hash = 0;
-  for (let index = 0; index < value.length; index += 1) {
-    hash = (hash << 5) - hash + value.charCodeAt(index);
-    hash |= 0;
-  }
-  return Math.abs(hash) || 1;
+  return matches.find(([pattern]) => new RegExp(pattern).test(q))?.[1] ?? "photo-1497366754035-f200968a6e72";
 }
 
 /** Formats a number for the animated stat counters (e.g. 3200 -> "3,200"). */

@@ -102,6 +102,12 @@ export function Header() {
           >
             Customize
           </Link>
+          <Link
+            href="/auth"
+            className="rounded-full bg-brand-primary px-3 py-2 text-xs font-bold text-white transition hover:brightness-110"
+          >
+            Login
+          </Link>
           {industry && (
             <Button size="sm" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
               {industry.heroCtaPrimary}
@@ -141,6 +147,9 @@ export function Header() {
               <ThemeToggle />
               <Link href="/customize" onClick={() => setMobileOpen(false)} className="text-xs font-bold text-ink">
                 Customize
+              </Link>
+              <Link href="/auth" onClick={() => setMobileOpen(false)} className="text-xs font-bold text-brand-primary">
+                Login
               </Link>
               {industry && (
                 <button
