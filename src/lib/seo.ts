@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import type { IndustryContent } from "@/data/types";
 import { themedImage } from "./utils";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://shapeshift-agency-demo.vercel.app";
-const AGENCY_NAME = "Shapeshift Studio";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rao-agency.vercel.app";
+const AGENCY_NAME = "Rao-Agency";
 
 /**
  * Builds full Next.js Metadata (title, description, Open Graph, Twitter

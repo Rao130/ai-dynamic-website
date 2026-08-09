@@ -20,7 +20,7 @@ const fadeUp = {
  * The agency's own landing hero — shown until a visitor picks an
  * industry. This is deliberately the ONE section of the app whose look
  * is NOT industry-themed (it uses a fixed indigo/violet agency palette),
- * since it represents Shapeshift Studio itself, not a client demo.
+ * since it represents Rao-Agency itself, not a client demo.
  */
 export function AgencyHero() {
   const scrollToPicker = () => {
@@ -67,7 +67,7 @@ export function AgencyHero() {
           custom={2}
           className="mx-auto mt-6 max-w-2xl text-lg text-ink-muted sm:text-xl"
         >
-          Shapeshift Studio builds premium, conversion-focused websites for gyms, clinics,
+          Rao-Agency builds premium, conversion-focused websites for gyms, clinics,
           restaurants, law firms, and dozens more. See exactly what your industry could look
           like — live, right now, below.
         </motion.p>

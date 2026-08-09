@@ -52,7 +52,7 @@ export function Header() {
         <button
           onClick={() => setIndustryId(null)}
           className="flex items-center gap-3"
-          aria-label="Back to Shapeshift Studio home"
+          aria-label="Back to Rao-Agency home"
         >
           <div
             className={cn(
@@ -68,7 +68,7 @@ export function Header() {
               "text-ink"
             )}
           >
-            {industry ? industry.companyName : "Shapeshift Studio"}
+            {industry ? industry.companyName : "Rao-Agency"}
           </span>
         </button>
 

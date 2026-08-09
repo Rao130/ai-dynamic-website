@@ -1,7 +1,9 @@
 import { NextRequest } from "next/server";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+// Supabase now calls this a "publishable" key. Keep the older variable as a
+// fallback so existing deployments do not break during the dashboard migration.
+const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export function isSupabaseConfigured() {
   return Boolean(url && anonKey);

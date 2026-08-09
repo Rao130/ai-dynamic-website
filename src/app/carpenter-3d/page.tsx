@@ -18,7 +18,7 @@ export default function Carpenter3DPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#120c08] text-amber-50">
       <nav className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 lg:px-12">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-amber-100/80 transition hover:text-white"><ArrowLeft className="h-4 w-4" /> Shapeshift</Link>
+        <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-amber-100/80 transition hover:text-white"><ArrowLeft className="h-4 w-4" /> Rao-Agency</Link>
         <span className="rounded-full border border-amber-200/20 bg-amber-100/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-100/70">3D concept demo</span>
       </nav>
 

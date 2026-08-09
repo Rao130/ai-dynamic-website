@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Building2, ImagePlus, Sparkles, Wand2 } from "lucide-react";
@@ -27,8 +27,8 @@ function readImage(file: File) {
 export default function CreateWebsitePage() {
   const router = useRouter();
   const industries = useAllIndustries();
-  const { createWebsite, setCustomAssets, updateCustomization, customization } = useIndustry();
-  const [industryId, setIndustryId] = useState(industries[0]?.id ?? "");
+  const { createWebsite, setCustomAssets, updateCustomization, customization, setIndustryId } = useIndustry();
+  const [selectedIndustryId, setSelectedIndustryId] = useState(industries[0]?.id ?? "");
   const [businessName, setBusinessName] = useState("");
   const [tagline, setTagline] = useState("");
   const [canvaUrl, setCanvaUrl] = useState("");
@@ -36,18 +36,30 @@ export default function CreateWebsitePage() {
   const [aboutImage, setAboutImage] = useState("");
   const [galleryImages, setGalleryImages] = useState<string[]>([]);
   const [uploadError, setUploadError] = useState("");
-  const selected = industries.find((item) => item.id === industryId);
+  const selected = industries.find((item) => item.id === selectedIndustryId);
 
-  const submit = (event: FormEvent) => {
+  // Creating a website starts from a neutral workspace. It must not reopen
+  // whichever industry demo the visitor viewed previously.
+  useEffect(() => {
+    setIndustryId(null);
+  }, [setIndustryId]);
+
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!selected || !businessName.trim()) return;
     if (canvaUrl.trim() && !isSafeCanvaUrl(canvaUrl.trim())) {
       setUploadError("Please use a public https://www.canva.com design link.");
       return;
     }
+    const response = await fetch("/api/websites", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ businessName: businessName.trim(), industryId: selected.id, tagline: tagline.trim() }) });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      setUploadError(result.error ?? "Please sign in before creating your website.");
+      return;
+    }
     setCustomAssets({ industryId: selected.id, heroImage: heroImage || undefined, aboutImage: aboutImage || undefined, galleryImages: galleryImages.length ? galleryImages : undefined, canvaUrl: canvaUrl.trim() || undefined });
     createWebsite(selected.id, businessName.trim(), tagline.trim());
-    router.push(`/?industry=${selected.id}`);
+    router.push("/dashboard");
   };
 
   return (
@@ -58,11 +70,11 @@ export default function CreateWebsitePage() {
           <form onSubmit={submit} className="customizable-card rounded-[2rem] border border-ink/10 bg-surface p-6 shadow-glass sm:p-9">
             <span className="inline-flex items-center gap-2 rounded-full bg-brand-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-primary"><Sparkles className="h-4 w-4" /> Website creator</span>
             <h1 className="mt-5 font-heading text-4xl font-bold text-ink">Create your website direction.</h1>
-            <p className="mt-3 text-ink-muted">Choose an industry, add your business details, then open a personalized live demo. You can fine-tune its design afterwards.</p>
+            <p className="mt-3 text-ink-muted">Choose an industry and add your business details. We will save it as your own project; preview is always your choice from the dashboard.</p>
             <label className="mt-8 block text-sm font-bold text-ink">Your business name</label>
             <input required value={businessName} onChange={(event) => setBusinessName(event.target.value)} placeholder="e.g. Bluebird Bakery" className="mt-2 w-full rounded-brand border border-ink/10 bg-surface-muted px-4 py-3 text-ink outline-none focus:ring-2 focus:ring-brand-primary" />
             <label className="mt-5 block text-sm font-bold text-ink">Your industry</label>
-            <select value={industryId} onChange={(event) => setIndustryId(event.target.value)} className="mt-2 w-full rounded-brand border border-ink/10 bg-surface-muted px-4 py-3 text-ink outline-none focus:ring-2 focus:ring-brand-primary">
+            <select value={selectedIndustryId} onChange={(event) => setSelectedIndustryId(event.target.value)} className="mt-2 w-full rounded-brand border border-ink/10 bg-surface-muted px-4 py-3 text-ink outline-none focus:ring-2 focus:ring-brand-primary">
               {industries.map((item) => <option key={item.id} value={item.id}>{item.category} — {item.companyName}</option>)}
             </select>
             <label className="mt-5 block text-sm font-bold text-ink">Tagline <span className="font-normal text-ink-muted">(optional)</span></label>
@@ -85,7 +97,7 @@ export default function CreateWebsitePage() {
               <p className="mt-4 text-sm font-bold text-ink">Animation motion</p><div className="mt-2 flex flex-wrap gap-2">{motionOptions.map((option) => <button type="button" key={option.id} onClick={() => updateCustomization({ motion: option.id })} className={`rounded-full px-4 py-2 text-sm font-bold ${customization.motion === option.id ? "bg-brand-primary text-white" : "bg-surface-muted text-ink"}`}>{option.label}</button>)}</div>
               <p className="mt-4 text-sm font-bold text-ink">3D graphics</p><div className="mt-2 flex flex-wrap gap-2">{threeDOptions.map((option) => <button type="button" key={option.id} onClick={() => updateCustomization({ threeD: option.id })} className={`rounded-full px-4 py-2 text-sm font-bold ${customization.threeD === option.id ? "bg-brand-primary text-white" : "bg-surface-muted text-ink"}`}>{option.label}</button>)}</div>
             </div>
-            <button type="submit" className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-brand bg-brand-gradient px-6 py-4 font-bold text-white shadow-glow-primary transition-transform hover:-translate-y-0.5">Create my live demo <ArrowRight className="h-4 w-4" /></button>
+            <button type="submit" className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-brand bg-brand-gradient px-6 py-4 font-bold text-white shadow-glow-primary transition-transform hover:-translate-y-0.5">Create my website <ArrowRight className="h-4 w-4" /></button>
           </form>
           <aside className="overflow-hidden rounded-[2rem] bg-brand-gradient p-8 text-white shadow-2xl">
             <Building2 className="h-9 w-9 text-white/75" />

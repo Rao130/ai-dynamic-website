@@ -19,7 +19,7 @@ export function Footer() {
     return (
       <footer className="border-t border-white/10 bg-[#0a0a12] py-10 text-white/50">
         <Container className="flex flex-col items-center justify-between gap-4 text-sm sm:flex-row">
-          <p>© {new Date().getFullYear()} Shapeshift Studio. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Rao-Agency. All rights reserved.</p>
           <p>Built with Next.js, Tailwind CSS &amp; Framer Motion.</p>
         </Container>
       </footer>
@@ -92,7 +92,7 @@ export function Footer() {
             © {new Date().getFullYear()} {industry.companyName}. All rights reserved.
           </p>
           <button onClick={() => setIndustryId(null)} className="hover:text-brand-primary">
-            Demo by Shapeshift Studio — try another industry →
+            Demo by Rao-Agency — try another industry →
           </button>
         </div>
       </Container>

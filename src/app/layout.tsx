@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: `%s | ${AGENCY_NAME}`,
   },
   description:
-    "Shapeshift Studio's dynamic multi-industry demo: pick any business type and watch the entire website transform instantly — logo, copy, colors, and layout, all driven by one platform.",
+    "Rao-Agency's dynamic multi-industry demo: pick any business type and watch the entire website transform instantly — logo, copy, colors, and layout, all driven by one platform.",
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",

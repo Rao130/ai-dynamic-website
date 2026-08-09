@@ -33,6 +33,7 @@ interface IndustryContextValue {
   customAssets: CustomAssets | null;
   setCustomAssets: (assets: CustomAssets | null) => void;
   projects: WebsiteProject[];
+  replaceProjects: (projects: WebsiteProject[]) => void;
   removeProject: (id: string) => void;
   updateProject: (id: string, updates: Partial<Omit<WebsiteProject, "id" | "createdAt" | "industryId">>) => void;
 }
@@ -157,12 +158,12 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
     try {
       const storedFavorites = localStorage.getItem(FAVORITES_KEY);
       const storedRecents = localStorage.getItem(RECENTS_KEY);
-      const storedActive = localStorage.getItem(ACTIVE_KEY);
       if (storedFavorites) setFavorites(JSON.parse(storedFavorites));
       if (storedRecents) setRecents(JSON.parse(storedRecents));
-      if (storedActive && getIndustryById(storedActive)) {
-        setIndustryIdState(storedActive);
-      }
+      // Never restore an old demo as the default page. The home page should
+      // always open as Rao-Agency; a demo opens only from a user selection or
+      // an explicit ?industry= shared link.
+      localStorage.removeItem(ACTIVE_KEY);
       const storedCustomization = localStorage.getItem(CUSTOMIZATION_KEY);
       if (storedCustomization) setCustomization({ ...DEFAULT_CUSTOMIZATION, ...JSON.parse(storedCustomization) });
       const storedBrief = localStorage.getItem(WEBSITE_BRIEF_KEY);
@@ -216,11 +217,9 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
     setWebsiteBrief(brief);
     try {
       localStorage.setItem(WEBSITE_BRIEF_KEY, JSON.stringify(brief));
-      localStorage.setItem(ACTIVE_KEY, nextIndustryId);
     } catch {
       /* ignore */
     }
-    setIndustryIdState(nextIndustryId);
     setProjects((current) => {
       const existing = current.find((project) => project.industryId === nextIndustryId && project.businessName === businessName);
       if (existing) return current;
@@ -244,6 +243,11 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
       try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(next)); } catch { /* ignore */ }
       return next;
     });
+  }, []);
+
+  const replaceProjects = useCallback((next: WebsiteProject[]) => {
+    setProjects(next);
+    try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(next)); } catch { /* ignore */ }
   }, []);
 
   const updateProject = useCallback((id: string, updates: Partial<Omit<WebsiteProject, "id" | "createdAt" | "industryId">>) => {
@@ -330,6 +334,7 @@ export function IndustryProvider({ children }: { children: ReactNode }) {
     customAssets: customAssets?.industryId === industryId ? customAssets : null,
     setCustomAssets,
     projects,
+    replaceProjects,
     removeProject,
     updateProject,
   };
